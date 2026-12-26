@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Portfolio cá nhân của Đặng Danh Công - Sinh viên Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội (VNU-UET). GPA 3.3/4.0." />
+  <meta name="theme-color" content="#0f2342" />
+  <title>Đặng Danh Công — Portfolio</title>
+
+  <!-- Google Fonts hỗ trợ đầy đủ tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Header / Navigation -->
+  <header class="header" id="header">
+    <div class="container nav-container">
+      <a href="#top" class="brand" aria-label="Trang chủ Đặng Danh Công">
+        <span class="brand-mark">DC</span>
+        <span class="brand-text">Đặng Danh Công</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">Giới thiệu</a></li>
+          <li><a href="#education" class="nav-link">Học vấn</a></li>
+          <li><a href="#skills" class="nav-link">Kỹ năng</a></li>
+          <li><a href="#projects" class="nav-link">Dự án</a></li>
+          <li><a href="#contact" class="nav-link nav-cta">Liên hệ</a></li>
+        </ul>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false"
+        aria-controls="nav">
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Portfolio Cá Nhân · VNU-UET</span>
+          </div>
+
+          <h1 class="hero-title">
+            Đặng Danh <span class="text-navy">Công</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Sinh viên · Trường Đại học Công nghệ – Đại học Quốc gia Hà Nội
+          </p>
+
+          <p class="hero-desc">
+            Hướng tới sự chỉn chu trong tư duy kỹ thuật và thiết kế phần mềm hiện đại.
+            Luôn chủ động học hỏi, rèn luyện nền tảng vững chắc và xây dựng những sản phẩm
+            rõ ràng, tối giản và hữu ích.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Xem dự án</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-outline">Liên hệ với tôi</a>
+          </div>
+
+          <div class="hero-meta" role="list" aria-label="Thông tin nhanh">
+            <div class="meta-item" role="listitem">
+              <span class="meta-label">Độ tuổi</span>
+              <span class="meta-value" id="heroAge">20 tuổi (26/10/2006)</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item" role="listitem">
+              <span class="meta-label">GPA</span>
+              <span class="meta-value">3.3 / 4.0</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item" role="listitem">
+              <span class="meta-label">Khu vực</span>
+              <span class="meta-value">Hà Nội, Việt Nam</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay-1">
+          <!--
+            Thay thế khối monogram bên dưới bằng ảnh chân dung của bạn khi có:
+            <img src="avatar.jpg" alt="Đặng Danh Công" class="avatar-img" />
+          -->
+          <div class="portrait-card">
+            <div class="portrait-grid-bg" aria-hidden="true"></div>
+            <div class="portrait-inner">
+              <div class="monogram-ring">
+                <span class="monogram">ĐDC</span>
+              </div>
+              <p class="portrait-name">Đặng Danh Công</p>
+              <p class="portrait-role">Sinh viên · VNU-UET</p>
+            </div>
+
+            <div class="float-badge badge-top">
+              <span class="badge-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </span>
+              <div>
+                <span class="badge-label">Trường học</span>
+                <span class="badge-value">UET – ĐHQGHN</span>
+              </div>
+            </div>
+
+            <div class="float-badge badge-bottom">
+              <span class="badge-gpa">3.3</span>
+              <div>
+                <span class="badge-label">GPA Tích lũy</span>
+                <span class="badge-value">Thang điểm 4.0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">01 / Giới thiệu</span>
+          <h2 class="section-title">Tổng quan về bản thân</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p class="lead-text">
+              Xin chào, tôi là <strong>Đặng Danh Công</strong>, hiện đang là sinh viên tại
+              <strong>Trường Đại học Công nghệ – Đại học Quốc gia Hà Nội (VNU-UET)</strong>.
+            </p>
+            <p>
+              Với tinh thần cầu tiến và sự tập trung cao trong học tập, tôi duy trì kết quả học tập
+              tích cực với mức <strong>GPA 3.3 / 4.0</strong>. Tôi yêu thích phong cách làm việc
+              khoa học, tối giản và luôn ưu tiên chất lượng, tính rõ ràng trong từng bài tập lẫn dự án cá nhân.
+            </p>
+            <p>
+              Mục tiêu hiện tại của tôi là củng cố vững chắc kiến thức chuyên ngành, tích lũy kinh nghiệm
+              thực tế qua các dự án và sẵn sàng đóng góp giá trị trong môi trường làm việc chuyên nghiệp.
+            </p>
+          </div>
+
+          <div class="info-card reveal reveal-delay-1">
+            <dl class="info-list">
+              <div class="info-row">
+                <dt>Họ và tên</dt>
+                <dd>Đặng Danh Công</dd>
+              </div>
+              <div class="info-row">
+                <dt>Ngày sinh</dt>
+                <dd>26/10/2006</dd>
+              </div>
+              <div class="info-row">
+                <dt>Tuổi</dt>
+                <dd id="aboutAge">20 tuổi</dd>
+              </div>
+              <div class="info-row">
+                <dt>Nghề nghiệp</dt>
+                <dd>Sinh viên</dd>
+              </div>
+              <div class="info-row">
+                <dt>Trường</dt>
+                <dd>Đại học Công nghệ – ĐHQGHN</dd>
+              </div>
+              <div class="info-row">
+                <dt>GPA</dt>
+                <dd><span class="pill-navy">3.3 / 4.0</span></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">02 / Học vấn</span>
+          <h2 class="section-title">Nền tảng đào tạo</h2>
+        </div>
+
+        <div class="education-card reveal">
+          <div class="edu-main">
+            <div class="edu-header">
+              <div class="edu-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+              <div>
+                <span class="edu-period">2024 – Hiện tại</span>
+                <h3 class="edu-school">Trường Đại học Công nghệ – Đại học Quốc gia Hà Nội</h3>
+                <p class="edu-en">VNU University of Engineering and Technology (VNU-UET)</p>
+              </div>
+            </div>
+
+            <p class="edu-desc">
+              Theo học trong môi trường đào tạo công nghệ và kỹ thuật trọng điểm tại Hà Nội,
+              chú trọng tư duy giải quyết vấn đề, nền tảng toán – tin học và thực hành dự án.
+            </p>
+
+            <div class="edu-tags" aria-label="Định hướng học tập">
+              <span class="tag">Cấu trúc dữ liệu &amp; Giải thuật</span>
+              <span class="tag">Lập trình hướng đối tượng</span>
+              <span class="tag">Cơ sở dữ liệu</span>
+              <span class="tag">Phát triển Web</span>
+              <span class="tag">Làm việc nhóm</span>
+            </div>
+          </div>
+
+          <div class="edu-gpa-panel" aria-label="Điểm trung bình tích lũy GPA 3.3 trên 4.0">
+            <div class="gpa-ring-wrap">
+              <svg class="gpa-ring" viewBox="0 0 140 140" aria-hidden="true">
+                <circle class="gpa-ring-track" cx="70" cy="70" r="58"></circle>
+                <circle class="gpa-ring-progress" id="gpaRing" cx="70" cy="70" r="58" data-gpa="3.3" data-max="4.0">
+                </circle>
+              </svg>
+              <div class="gpa-ring-text">
+                <span class="gpa-number">3.3</span>
+                <span class="gpa-scale">/ 4.0</span>
+              </div>
+            </div>
+            <p class="gpa-caption">GPA tích lũy hiện tại</p>
+            <p class="gpa-sub">Tương đương 82.5% thang điểm 4</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">03 / Kỹ năng</span>
+          <h2 class="section-title">Năng lực &amp; Công cụ</h2>
+          <p class="section-subtitle">
+            Các nhóm kỹ năng mẫu phù hợp với hồ sơ sinh viên công nghệ — bạn có thể chỉnh sửa trực tiếp trong mã nguồn
+            để khớp hoàn toàn với thế mạnh của mình.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3 class="skill-title">Lập trình &amp; Web</h3>
+            <p class="skill-text">
+              Xây dựng giao diện và logic ứng dụng rõ ràng, tương thích tốt trên nhiều thiết bị.
+            </p>
+            <div class="skill-bars">
+              <div class="skill-bar-item">
+                <div class="skill-bar-head"><span>HTML / CSS</span><span>85%</span></div>
+                <div class="bar-track">
+                  <div class="bar-fill" data-width="85%"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-head"><span>JavaScript</span><span>75%</span></div>
+                <div class="bar-track">
+                  <div class="bar-fill" data-width="75%"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-head"><span>C++ / Python</span><span>80%</span></div>
+                <div class="bar-track">
+                  <div class="bar-fill" data-width="80%"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="skill-card reveal reveal-delay-1">
+            <div class="skill-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="9" y1="21" x2="9" y2="9"></line>
+              </svg>
+            </div>
+            <h3 class="skill-title">Công cụ &amp; Quy trình</h3>
+            <p class="skill-text">
+              Sử dụng thành thạo công cụ quản lý mã nguồn, soạn thảo và tổ chức công việc hiệu quả.
+            </p>
+            <ul class="skill-pills">
+              <li>Git &amp; GitHub</li>
+              <li>VS Code</li>
+              <li>SQL Cơ bản</li>
+              <li>Responsive Design</li>
+              <li>REST API</li>
+              <li>Figma Cơ bản</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal reveal-delay-2">
+            <div class="skill-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3 class="skill-title">Kỹ năng mềm</h3>
+            <p class="skill-text">
+              Phong thái làm việc nghiêm túc, chủ động giao tiếp và tiếp thu nhanh kiến thức mới.
+            </p>
+            <ul class="skill-pills">
+              <li>Tư duy giải quyết vấn đề</li>
+              <li>Tự học &amp; Nghiên cứu</li>
+              <li>Làm việc nhóm</li>
+              <li>Quản lý thời gian</li>
+              <li>Đọc hiểu tài liệu Anh</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div class="section-header">
+            <span class="section-tag">04 / Dự án</span>
+            <h2 class="section-title">Dự án nổi bật</h2>
+          </div>
+
+          <div class="filter-group" role="tablist" aria-label="Lọc dự án theo danh mục">
+            <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">Tất
+              cả</button>
+            <button class="filter-btn" type="button" data-filter="web" role="tab" aria-selected="false">Web</button>
+            <button class="filter-btn" type="button" data-filter="academic" role="tab" aria-selected="false">Học
+              thuật</button>
+            <button class="filter-btn" type="button" data-filter="tool" role="tab" aria-selected="false">Công
+              cụ</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card reveal" data-category="web">
+            <div class="project-top">
+              <span class="project-badge">Web · Mẫu</span>
+              <span class="project-year">2026</span>
+            </div>
+            <h3 class="project-title">Trang Portfolio Cá Nhân</h3>
+            <p class="project-desc">
+              Thiết kế giao diện tối giản với tông màu xanh navy và trắng, hiển thị tối ưu trên máy tính và điện thoại
+              bằng HTML, CSS, JavaScript thuần.
+            </p>
+            <div class="project-tech">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+            </div>
+            <button class="project-link" type="button" data-project="portfolio">
+              <span>Xem chi tiết</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </button>
+          </article>
+
+          <article class="project-card reveal reveal-delay-1" data-category="academic">
+            <div class="project-top">
+              <span class="project-badge">Học thuật · Mẫu</span>
+              <span class="project-year">2025</span>
+            </div>
+            <h3 class="project-title">Quản Lý Sinh Viên &amp; Điểm Số</h3>
+            <p class="project-desc">
+              Ứng dụng hỗ trợ thêm, tìm kiếm, sắp xếp thông tin sinh viên và tự động tính điểm GPA theo thang 4.0 phục
+              vụ bài tập môn học.
+            </p>
+            <div class="project-tech">
+              <span>C++</span>
+              <span>OOP</span>
+              <span>File I/O</span>
+            </div>
+            <button class="project-link" type="button" data-project="student-manager">
+              <span>Xem chi tiết</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </button>
+          </article>
+
+          <article class="project-card reveal reveal-delay-2" data-category="tool">
+            <div class="project-top">
+              <span class="project-badge">Công cụ · Mẫu</span>
+              <span class="project-year">2026</span>
+            </div>
+            <h3 class="project-title">Ứng Dụng Quản Lý Công Việc</h3>
+            <p class="project-desc">
+              Công cụ ghi chú và theo dõi tiến độ học tập hằng ngày, hỗ trợ lọc trạng thái, lưu trữ cục bộ bằng
+              LocalStorage và giao diện gọn gàng.
+            </p>
+            <div class="project-tech">
+              <span>JavaScript</span>
+              <span>LocalStorage</span>
+              <span>Responsive</span>
+            </div>
+            <button class="project-link" type="button" data-project="task-tracker">
+              <span>Xem chi tiết</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </button>
+          </article>
+        </div>
+
+        <p class="note-muted reveal">
+          * Các thẻ dự án có nhãn “Mẫu” được tạo sẵn để bạn dễ dàng thay thế bằng dự án và liên kết GitHub thực tế của
+          mình.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <span class="section-tag tag-light">05 / Liên hệ</span>
+            <h2 class="contact-title">Kết nối &amp; Trao đổi</h2>
+            <p class="contact-desc">
+              Sẵn sàng trao đổi về cơ hội học tập, thực tập hoặc hợp tác dự án.
+              Hãy gửi tin nhắn trực tiếp hoặc liên hệ qua thông tin bên dưới.
+            </p>
+
+            <div class="contact-list">
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <div class="contact-item-body">
+                  <span class="contact-item-label">Email</span>
+                  <div class="contact-copy-row">
+                    <a href="mailto:dcong2k6@gmail.com" id="emailValue">dcong2k6@gmail.com</a>
+                    <button type="button" class="copy-btn" id="copyEmailBtn" aria-label="Sao chép email">
+                      Sao chép
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                    </path>
+                  </svg>
+                </div>
+                <div class="contact-item-body">
+                  <span class="contact-item-label">Số điện thoại</span>
+                  <a href="tel:0978147106">0978147106</a>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div class="contact-item-body">
+                  <span class="contact-item-label">Địa chỉ</span>
+                  <span>Phường Từ Liêm, Hà Nội</span>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                    </path>
+                  </svg>
+                </div>
+                <div class="contact-item-body">
+                  <span class="contact-item-label">GitHub</span>
+                  <a href="https://github.com/" target="_blank" rel="noopener noreferrer">github.com/Dangcong26</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form reveal reveal-delay-1" id="contactForm" novalidate>
+            <h3 class="form-title">Gửi tin nhắn</h3>
+
+            <div class="form-group">
+              <label for="senderName">Họ và tên</label>
+              <input type="text" id="senderName" name="name" placeholder="Nhập họ và tên của bạn" required />
+              <span class="form-error" id="nameError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="senderEmail">Email</label>
+              <input type="email" id="senderEmail" name="email" placeholder="example@domain.com" required />
+              <span class="form-error" id="emailError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="senderMessage">Nội dung</label>
+              <textarea id="senderMessage" name="message" rows="4" placeholder="Nhập nội dung bạn muốn trao đổi..."
+                required></textarea>
+              <span class="form-error" id="messageError"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              Gửi lời nhắn
+            </button>
+            <p class="form-hint">Biểu mẫu kiểm tra hợp lệ phía trình duyệt (chưa kết nối máy chủ gửi mail).</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© <span id="currentYear">2026</span> Đặng Danh Công. Thiết kế tối giản, hiện đại.</p>
+      <div class="footer-links">
+        <a href="#about">Giới thiệu</a>
+        <a href="#education">Học vấn</a>
+        <a href="#projects">Dự án</a>
+        <a href="#top" class="back-top" aria-label="Cuộn lên đầu trang">
+          ↑ Lên đầu trang
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Đóng cửa sổ">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <span class="project-badge" id="modalBadge">Danh mục</span>
+      <h3 class="modal-title" id="modalTitle">Tiêu đề dự án</h3>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-section">
+        <h4>Điểm nổi bật</h4>
+        <ul class="modal-list" id="modalHighlights"></ul>
+      </div>
+      <div class="modal-section">
+        <h4>Công nghệ sử dụng</h4>
+        <div class="project-tech" id="modalTech"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
