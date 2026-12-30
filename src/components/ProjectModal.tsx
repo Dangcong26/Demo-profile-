@@ -1,6 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  AlertCircle,
+  BarChart3,
   CheckCircle2,
   ExternalLink,
   Github,
@@ -10,29 +12,71 @@ import {
   UserCheck,
   Workflow,
   X,
-  AlertCircle,
-  BarChart3,
 } from 'lucide-react';
 import type { ProjectItem } from '../data/projects';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
+  returnFocusRef: React.RefObject<HTMLButtonElement | null>;
   onClose: () => void;
 }
 
-export function ProjectModal({ project, onClose }: ProjectModalProps) {
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+export function ProjectModal({ project, returnFocusRef, onClose }: ProjectModalProps) {
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
   useEffect(() => {
     if (!project) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
+
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    // Focus close button on open
+    const focusTimer = window.setTimeout(() => {
+      closeBtnRef.current?.focus();
+    }, 20);
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+
+      // Focus trap within modal dialog
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusables = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+        ).filter((el) => el.offsetParent !== null);
+
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+
+        if (e.shiftKey && active === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && active === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = '';
+      window.clearTimeout(focusTimer);
+      document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
+      // Restore keyboard focus to triggering element
+      returnFocusRef.current?.focus();
     };
-  }, [project, onClose]);
+  }, [project, onClose, returnFocusRef]);
 
   return (
     <AnimatePresence>
@@ -41,35 +85,36 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.22 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#02050f]/80 p-3 backdrop-blur-md sm:p-6"
+          transition={{ duration: 0.2 }}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--bg-overlay)] p-3 backdrop-blur-md sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
           onClick={onClose}
         >
           <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.97 }}
+            ref={dialogRef}
+            initial={{ opacity: 0, y: 20, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 18, scale: 0.98 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: 14, scale: 0.98 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-solid)] shadow-2xl"
+            className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-modal)]"
           >
             {/* Close Button */}
             <button
+              ref={closeBtnRef}
               type="button"
               onClick={onClose}
               aria-label="Đóng chi tiết dự án"
-              className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#050816]/80 text-white backdrop-blur-md transition-colors hover:bg-[var(--accent-blue)]"
+              className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#070b14]/85 text-white backdrop-blur-md transition-colors hover:bg-[var(--accent-primary)]"
             >
-              <X className="h-5 w-5" />
+              <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </button>
 
-            {/* Scrollable content */}
             <div className="overflow-y-auto">
               {/* Hero banner */}
-              <div className="relative aspect-[16/7] min-h-[200px] w-full overflow-hidden bg-[#070d1f]">
+              <div className="relative aspect-[16/7] min-h-[200px] w-full overflow-hidden bg-[#070b14]">
                 <img
                   src={project.image}
                   alt={project.imageAlt}
@@ -77,10 +122,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[var(--bg-solid)] via-[var(--bg-solid)]/35 to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#070b14]/92 via-[#070b14]/40 to-transparent"
                 />
                 <div className="absolute bottom-5 left-6 right-6 sm:left-8 sm:right-8">
-                  <span className="font-mono-code inline-block rounded-full border border-cyan-400/35 bg-[#050816]/75 px-3 py-1 text-[11px] font-semibold tracking-wider text-cyan-300 backdrop-blur-md">
+                  <span className="font-mono-code inline-block rounded-full border border-sky-400/35 bg-[#070b14]/80 px-3 py-1 text-[11px] font-semibold tracking-wider text-sky-300 backdrop-blur-md">
                     {project.code} · {project.category}
                   </span>
                   <h3
@@ -89,27 +134,27 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   >
                     {project.title}
                   </h3>
-                  <p className="mt-1 text-sm text-slate-300">{project.domain}</p>
+                  <p className="mt-1 text-sm text-slate-200">{project.domain}</p>
                 </div>
               </div>
 
-              {/* Detail grid */}
+              {/* Detail Body */}
               <div className="space-y-7 p-6 sm:p-8">
-                {/* Actions Row */}
+                {/* Repo / Demo links */}
                 <div className="flex flex-wrap items-center gap-3">
                   {project.githubUrl ? (
                     <a
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[var(--accent-blue)] to-[var(--accent-cyan)] px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                      className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-primary-hover)]"
                     >
-                      <Github className="h-4 w-4" />
+                      <Github className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                       <span>GitHub Repository</span>
                     </a>
                   ) : (
-                    <span className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-2.5 text-sm font-medium text-[var(--text-muted)]">
-                      <Github className="h-4 w-4" />
+                    <span className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-2 text-sm font-medium text-[var(--text-muted)]">
+                      <Github className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                       <span>GitHub: [TỰ ĐIỀN]</span>
                     </span>
                   )}
@@ -119,14 +164,14 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       href={project.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-cyan)]"
+                      className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)]"
                     >
-                      <ExternalLink className="h-4 w-4" />
+                      <ExternalLink className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                       <span>Live Demo</span>
                     </a>
                   ) : (
-                    <span className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-2.5 text-sm font-medium text-[var(--text-muted)]">
-                      <ExternalLink className="h-4 w-4" />
+                    <span className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-2 text-sm font-medium text-[var(--text-muted)]">
+                      <ExternalLink className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                       <span>Live Demo: [TỰ ĐIỀN]</span>
                     </span>
                   )}
@@ -134,9 +179,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
                 {/* Overview & Problem Statement */}
                 <div className="grid gap-5 md:grid-cols-2">
-                  <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/55 p-5">
-                    <h4 className="mb-2.5 flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wider text-[var(--accent-cyan)]">
-                      <Layers className="h-4 w-4" />
+                  <div className="rounded-[20px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-5">
+                    <h4 className="mb-2.5 flex items-center gap-2 font-display text-xs font-bold uppercase tracking-wider text-[var(--accent-cyan)]">
+                      <Layers className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                       Project Overview
                     </h4>
                     <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -144,9 +189,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/55 p-5">
-                    <h4 className="mb-2.5 flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wider text-[var(--accent-purple)]">
-                      <AlertCircle className="h-4 w-4" />
+                  <div className="rounded-[20px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-5">
+                    <h4 className="mb-2.5 flex items-center gap-2 font-display text-xs font-bold uppercase tracking-wider text-[var(--accent-indigo)]">
+                      <AlertCircle className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                       Problem Statement
                     </h4>
                     <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -158,8 +203,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 {/* Objectives & Main Features */}
                 <div className="grid gap-5 md:grid-cols-2">
                   <div>
-                    <h4 className="mb-3 flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                      <Target className="h-4 w-4 text-[var(--accent-blue)]" />
+                    <h4 className="mb-3 flex items-center gap-2 font-display text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+                      <Target className="h-4 w-4 text-[var(--accent-blue)]" strokeWidth={1.75} aria-hidden="true" />
                       Objectives
                     </h4>
                     <ul className="space-y-2">
@@ -168,7 +213,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                           key={obj}
                           className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--text-secondary)]"
                         >
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cyan)]" />
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cyan)]" strokeWidth={1.75} aria-hidden="true" />
                           <span>{obj}</span>
                         </li>
                       ))}
@@ -176,8 +221,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   </div>
 
                   <div>
-                    <h4 className="mb-3 flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                      <ListChecks className="h-4 w-4 text-[var(--accent-cyan)]" />
+                    <h4 className="mb-3 flex items-center gap-2 font-display text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+                      <ListChecks className="h-4 w-4 text-[var(--accent-cyan)]" strokeWidth={1.75} aria-hidden="true" />
                       Main Features
                     </h4>
                     <ul className="space-y-2">
@@ -186,7 +231,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                           key={feat}
                           className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--text-secondary)]"
                         >
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-blue)]" />
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-blue)]" strokeWidth={1.75} aria-hidden="true" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -194,18 +239,18 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   </div>
                 </div>
 
-                {/* Tech & Models */}
+                {/* Technologies & Models */}
                 <div>
-                  <h4 className="mb-3 font-display text-sm font-bold uppercase tracking-wider text-[var(--text-primary)]">
+                  <h4 className="mb-3 font-display text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
                     Technologies Used
                   </h4>
                   <div className="flex flex-wrap gap-2">
-                    {project.technologies.map((t) => (
+                    {project.technologies.map((tech) => (
                       <span
-                        key={t}
-                        className="font-mono-code rounded-lg border border-[var(--border-strong)] bg-[var(--accent-blue)]/10 px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)]"
+                        key={tech}
+                        className="font-mono-code chip-accent rounded-lg px-3 py-1.5 text-xs font-semibold"
                       >
-                        {t}
+                        {tech}
                       </span>
                     ))}
                   </div>
@@ -215,12 +260,12 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                         Mô hình Machine Learning thử nghiệm
                       </p>
                       <div className="flex flex-wrap gap-2">
-                        {project.models.map((m) => (
+                        {project.models.map((model) => (
                           <span
-                            key={m}
-                            className="font-mono-code rounded-lg border border-purple-400/30 bg-purple-500/10 px-3 py-1 text-xs font-medium text-[var(--text-primary)]"
+                            key={model}
+                            className="font-mono-code chip-neutral rounded-lg px-3 py-1 text-xs font-medium"
                           >
-                            {m}
+                            {model}
                           </span>
                         ))}
                       </div>
@@ -230,17 +275,17 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
                 {/* Implementation Process */}
                 <div>
-                  <h4 className="mb-3 flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                    <Workflow className="h-4 w-4 text-[var(--accent-purple)]" />
+                  <h4 className="mb-3 flex items-center gap-2 font-display text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+                    <Workflow className="h-4 w-4 text-[var(--accent-indigo)]" strokeWidth={1.75} aria-hidden="true" />
                     Implementation Process
                   </h4>
                   <ol className="space-y-2.5">
                     {project.details.implementationProcess.map((step, i) => (
                       <li
                         key={step}
-                        className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/45 p-3.5 text-sm text-[var(--text-secondary)]"
+                        className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3.5 text-sm text-[var(--text-secondary)]"
                       >
-                        <span className="font-mono-code flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-[var(--accent-blue)] to-[var(--accent-cyan)] text-xs font-bold text-white">
+                        <span className="font-mono-code flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[var(--accent-primary)] text-xs font-bold text-white">
                           {i + 1}
                         </span>
                         <span className="leading-relaxed">{step}</span>
@@ -251,9 +296,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
                 {/* Responsibilities & Results */}
                 <div className="grid gap-5 md:grid-cols-2">
-                  <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/55 p-5">
-                    <h4 className="mb-2 flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                      <UserCheck className="h-4 w-4 text-[var(--accent-cyan)]" />
+                  <div className="rounded-[20px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-5">
+                    <h4 className="mb-2 flex items-center gap-2 font-display text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+                      <UserCheck className="h-4 w-4 text-[var(--accent-cyan)]" strokeWidth={1.75} aria-hidden="true" />
                       My Responsibilities
                     </h4>
                     <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -261,9 +306,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/55 p-5">
-                    <h4 className="mb-2 flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                      <BarChart3 className="h-4 w-4 text-[var(--accent-blue)]" />
+                  <div className="rounded-[20px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-5">
+                    <h4 className="mb-2 flex items-center gap-2 font-display text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+                      <BarChart3 className="h-4 w-4 text-[var(--accent-blue)]" strokeWidth={1.75} aria-hidden="true" />
                       Results
                     </h4>
                     <p className="text-sm leading-relaxed text-[var(--text-secondary)]">

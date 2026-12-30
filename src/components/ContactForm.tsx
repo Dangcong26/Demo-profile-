@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { AlertTriangle, CheckCircle2, Loader2, Send } from 'lucide-react';
 import { personalInfo } from '../data/personal';
 
@@ -35,6 +35,11 @@ export function ContactForm() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<SubmitStatus>({ type: 'idle' });
 
+  const nameRef = useRef<HTMLInputElement | null>(null);
+  const emailRef = useRef<HTMLInputElement | null>(null);
+  const subjectRef = useRef<HTMLInputElement | null>(null);
+  const messageRef = useRef<HTMLTextAreaElement | null>(null);
+
   const validate = (): FormErrors => {
     const next: FormErrors = {};
     if (values.name.trim().length < 2) {
@@ -59,12 +64,17 @@ export function ContactForm() {
 
     if (Object.keys(validationErrors).length > 0) {
       setStatus({ type: 'idle' });
+      // Focus the first invalid field for keyboard & screen reader users
+      if (validationErrors.name) nameRef.current?.focus();
+      else if (validationErrors.email) emailRef.current?.focus();
+      else if (validationErrors.subject) subjectRef.current?.focus();
+      else if (validationErrors.message) messageRef.current?.focus();
       return;
     }
 
     const endpoint = personalInfo.contactEndpoint.trim();
 
-    // Không giả lập gửi thành công khi chưa tích hợp backend / dịch vụ email
+    // Never simulate a fake success when no backend endpoint is configured
     if (!endpoint) {
       setStatus({
         type: 'unconfigured',
@@ -103,13 +113,35 @@ export function ContactForm() {
   };
 
   const inputBase =
-    'w-full rounded-xl border bg-[var(--bg-secondary)]/65 px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-all focus:outline-none focus:ring-2 focus:ring-[var(--accent-cyan)]/40';
+    'w-full rounded-xl border bg-[var(--bg-subtle)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--accent-cyan)]';
+
+  const getFieldBorder = (hasError: boolean) =>
+    hasError ? 'border-[var(--status-danger)]' : 'border-[var(--border-control)]';
+
+  const bannerStyle =
+    status.type === 'success'
+      ? {
+          color: 'var(--status-success)',
+          backgroundColor: 'var(--status-success-bg)',
+          borderColor: 'var(--status-success-border)',
+        }
+      : status.type === 'error'
+      ? {
+          color: 'var(--status-danger)',
+          backgroundColor: 'var(--status-danger-bg)',
+          borderColor: 'var(--status-danger-border)',
+        }
+      : {
+          color: 'var(--status-warning)',
+          backgroundColor: 'var(--status-warning-bg)',
+          borderColor: 'var(--status-warning-border)',
+        };
 
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="surface-glass rounded-3xl p-6 sm:p-8"
+      className="surface-card rounded-[20px] p-6 sm:p-8"
       aria-label="Biểu mẫu liên hệ"
     >
       <div className="mb-6">
@@ -130,16 +162,30 @@ export function ContactForm() {
             Full Name
           </label>
           <input
+            ref={nameRef}
             id="contact-name"
             type="text"
+            autoComplete="name"
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? 'contact-name-error' : undefined}
             value={values.name}
-            onChange={(e) => setValues({ ...values, name: e.target.value })}
+            onChange={(e) => {
+              setValues({ ...values, name: e.target.value });
+              if (errors.name) setErrors({ ...errors, name: undefined });
+            }}
             placeholder="Nguyễn Văn A"
-            className={`${inputBase} ${
-              errors.name ? 'border-rose-500/70' : 'border-[var(--border-subtle)] focus:border-[var(--accent-cyan)]'
-            }`}
+            className={`${inputBase} ${getFieldBorder(Boolean(errors.name))}`}
           />
-          {errors.name && <p className="mt-1.5 text-xs text-rose-400">{errors.name}</p>}
+          {errors.name && (
+            <p
+              id="contact-name-error"
+              role="alert"
+              style={{ color: 'var(--status-danger)' }}
+              className="mt-1.5 text-xs font-medium"
+            >
+              {errors.name}
+            </p>
+          )}
         </div>
 
         <div>
@@ -150,16 +196,30 @@ export function ContactForm() {
             Email Address
           </label>
           <input
+            ref={emailRef}
             id="contact-email"
             type="email"
+            autoComplete="email"
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? 'contact-email-error' : undefined}
             value={values.email}
-            onChange={(e) => setValues({ ...values, email: e.target.value })}
+            onChange={(e) => {
+              setValues({ ...values, email: e.target.value });
+              if (errors.email) setErrors({ ...errors, email: undefined });
+            }}
             placeholder="you@example.com"
-            className={`${inputBase} ${
-              errors.email ? 'border-rose-500/70' : 'border-[var(--border-subtle)] focus:border-[var(--accent-cyan)]'
-            }`}
+            className={`${inputBase} ${getFieldBorder(Boolean(errors.email))}`}
           />
-          {errors.email && <p className="mt-1.5 text-xs text-rose-400">{errors.email}</p>}
+          {errors.email && (
+            <p
+              id="contact-email-error"
+              role="alert"
+              style={{ color: 'var(--status-danger)' }}
+              className="mt-1.5 text-xs font-medium"
+            >
+              {errors.email}
+            </p>
+          )}
         </div>
       </div>
 
@@ -171,16 +231,29 @@ export function ContactForm() {
           Subject
         </label>
         <input
+          ref={subjectRef}
           id="contact-subject"
           type="text"
+          aria-invalid={Boolean(errors.subject)}
+          aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
           value={values.subject}
-          onChange={(e) => setValues({ ...values, subject: e.target.value })}
+          onChange={(e) => {
+            setValues({ ...values, subject: e.target.value });
+            if (errors.subject) setErrors({ ...errors, subject: undefined });
+          }}
           placeholder="Hợp tác dự án / Trao đổi công việc..."
-          className={`${inputBase} ${
-            errors.subject ? 'border-rose-500/70' : 'border-[var(--border-subtle)] focus:border-[var(--accent-cyan)]'
-          }`}
+          className={`${inputBase} ${getFieldBorder(Boolean(errors.subject))}`}
         />
-        {errors.subject && <p className="mt-1.5 text-xs text-rose-400">{errors.subject}</p>}
+        {errors.subject && (
+          <p
+            id="contact-subject-error"
+            role="alert"
+            style={{ color: 'var(--status-danger)' }}
+            className="mt-1.5 text-xs font-medium"
+          >
+            {errors.subject}
+          </p>
+        )}
       </div>
 
       <div className="mt-4">
@@ -191,34 +264,42 @@ export function ContactForm() {
           Message
         </label>
         <textarea
+          ref={messageRef}
           id="contact-message"
           rows={5}
+          aria-invalid={Boolean(errors.message)}
+          aria-describedby={errors.message ? 'contact-message-error' : undefined}
           value={values.message}
-          onChange={(e) => setValues({ ...values, message: e.target.value })}
+          onChange={(e) => {
+            setValues({ ...values, message: e.target.value });
+            if (errors.message) setErrors({ ...errors, message: undefined });
+          }}
           placeholder="Nhập nội dung bạn muốn trao đổi..."
-          className={`${inputBase} resize-y ${
-            errors.message ? 'border-rose-500/70' : 'border-[var(--border-subtle)] focus:border-[var(--accent-cyan)]'
-          }`}
+          className={`${inputBase} resize-y ${getFieldBorder(Boolean(errors.message))}`}
         />
-        {errors.message && <p className="mt-1.5 text-xs text-rose-400">{errors.message}</p>}
+        {errors.message && (
+          <p
+            id="contact-message-error"
+            role="alert"
+            style={{ color: 'var(--status-danger)' }}
+            className="mt-1.5 text-xs font-medium"
+          >
+            {errors.message}
+          </p>
+        )}
       </div>
 
-      {/* Honest status banner */}
+      {/* WCAG-AA semantic status banner (works in both Dark & Light modes) */}
       {status.type !== 'idle' && status.type !== 'submitting' && (
         <div
           role="status"
-          className={`mt-4 flex items-start gap-2.5 rounded-xl border p-3.5 text-xs leading-relaxed ${
-            status.type === 'success'
-              ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-300'
-              : status.type === 'error'
-              ? 'border-rose-400/40 bg-rose-500/10 text-rose-300'
-              : 'border-amber-400/40 bg-amber-500/10 text-amber-300'
-          }`}
+          style={bannerStyle}
+          className="mt-4 flex items-start gap-2.5 rounded-xl border p-3.5 text-xs font-medium leading-relaxed"
         >
           {status.type === 'success' ? (
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
           ) : (
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
           )}
           <span>{status.text}</span>
         </div>
@@ -227,24 +308,24 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status.type === 'submitting'}
-        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--accent-blue)] via-[var(--accent-cyan)] to-[var(--accent-purple)] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition-all hover:opacity-95 hover:shadow-cyan-500/25 disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-6 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[var(--accent-primary-hover)] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status.type === 'submitting' ? (
           <>
-            <Loader2 className="h-4 w-4 animate-spin" />
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
             <span>Đang gửi...</span>
           </>
         ) : (
           <>
-            <Send className="h-4 w-4" />
+            <Send className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             <span>Send Message</span>
           </>
         )}
       </button>
 
-      <p className="mt-3 text-center text-[11.5px] text-[var(--text-muted)]">
+      <p className="mt-3 text-center text-xs text-[var(--text-muted)]">
         Sẵn sàng tích hợp Formspree / EmailJS / API backend qua biến môi trường{' '}
-        <code className="font-mono-code rounded bg-[var(--bg-secondary)] px-1.5 py-0.5">
+        <code className="font-mono-code chip-neutral rounded px-1.5 py-0.5">
           VITE_CONTACT_ENDPOINT
         </code>
         .

@@ -1,18 +1,21 @@
 /**
  * ============================================================
- * DỮ LIỆU KỸ NĂNG — KHÔNG TỰ ĐẶT PHẦN TRĂM
+ * DỮ LIỆU KỸ NĂNG — 6 NHÓM THEO YÊU CẦU (KHÔNG TỰ THÊM KỸ NĂNG,
+ * KHÔNG TỰ ĐẶT PHẦN TRĂM)
  * ============================================================
  */
+
+export type SkillAccent = 'blue' | 'cyan' | 'indigo' | 'slate';
 
 export interface SkillGroup {
   id: string;
   title: string;
   subtitle: string;
-  icon: 'code' | 'globe' | 'brain' | 'wrench';
-  accent: 'blue' | 'cyan' | 'purple' | 'indigo';
+  icon: 'code' | 'layout' | 'server' | 'database' | 'brain' | 'wrench';
+  accent: SkillAccent;
+  bentoSpan: 'half' | 'quarter';
   items: {
     name: string;
-    note?: string;
   }[];
 }
 
@@ -20,9 +23,10 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'languages',
     title: 'Programming Languages',
-    subtitle: 'Ngôn ngữ nền tảng cho thuật toán, backend và frontend',
+    subtitle: 'Ngôn ngữ nền tảng cho thuật toán, web và AI/ML',
     icon: 'code',
     accent: 'blue',
+    bentoSpan: 'half',
     items: [
       { name: 'C++' },
       { name: 'Python' },
@@ -32,25 +36,12 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    id: 'web',
-    title: 'Web Development',
-    subtitle: 'Xây dựng ứng dụng web hiện đại từ giao diện tới API',
-    icon: 'globe',
-    accent: 'cyan',
-    items: [
-      { name: 'HTML5' },
-      { name: 'CSS3' },
-      { name: 'ReactJS' },
-      { name: 'Node.js' },
-      { name: 'FastAPI' },
-    ],
-  },
-  {
     id: 'ai-ml',
-    title: 'AI & Machine Learning',
-    subtitle: 'Mô hình học máy và nền tảng trí tuệ nhân tạo',
+    title: 'AI / ML',
+    subtitle: 'Kiến thức học máy và các mô hình phân loại đã thử nghiệm',
     icon: 'brain',
-    accent: 'purple',
+    accent: 'indigo',
+    bentoSpan: 'half',
     items: [
       { name: 'Machine Learning' },
       { name: 'Deep Learning' },
@@ -61,17 +52,53 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
+    id: 'frontend',
+    title: 'Frontend',
+    subtitle: 'Xây dựng giao diện web responsive',
+    icon: 'layout',
+    accent: 'cyan',
+    bentoSpan: 'quarter',
+    items: [
+      { name: 'HTML5' },
+      { name: 'CSS3' },
+      { name: 'ReactJS' },
+    ],
+  },
+  {
+    id: 'backend',
+    title: 'Backend',
+    subtitle: 'Phát triển REST API & dịch vụ máy chủ',
+    icon: 'server',
+    accent: 'blue',
+    bentoSpan: 'quarter',
+    items: [
+      { name: 'Node.js' },
+      { name: 'FastAPI' },
+    ],
+  },
+  {
+    id: 'database',
+    title: 'Database',
+    subtitle: 'Thiết kế và truy vấn cơ sở dữ liệu',
+    icon: 'database',
+    accent: 'cyan',
+    bentoSpan: 'quarter',
+    items: [
+      { name: 'MySQL' },
+      { name: 'SQLite' },
+    ],
+  },
+  {
     id: 'tools',
-    title: 'Tools & Technologies',
-    subtitle: 'Công cụ quản lý mã nguồn, cơ sở dữ liệu và thiết kế',
+    title: 'Tools',
+    subtitle: 'Quản lý mã nguồn, IDE và thiết kế',
     icon: 'wrench',
-    accent: 'indigo',
+    accent: 'slate',
+    bentoSpan: 'quarter',
     items: [
       { name: 'Git' },
       { name: 'GitHub' },
       { name: 'Visual Studio Code' },
-      { name: 'MySQL' },
-      { name: 'SQLite' },
       { name: 'Figma' },
     ],
   },

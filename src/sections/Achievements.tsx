@@ -24,7 +24,7 @@ export function Achievements() {
   return (
     <section
       id="achievements"
-      className="relative border-y border-[var(--border-subtle)] bg-[var(--bg-secondary)]/40 py-24 sm:py-28"
+      className="relative border-y border-[var(--border-subtle)] bg-[var(--bg-subtle)] py-[72px] sm:py-[104px]"
     >
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <SectionTitle
@@ -39,11 +39,11 @@ export function Achievements() {
             {achievementsList.map((item, idx) => (
               <motion.article
                 key={item.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.06 }}
-                className="surface-glass flex flex-col rounded-2xl p-6"
+                transition={{ duration: 0.45, delay: idx * 0.05 }}
+                className="surface-card surface-card-interactive flex flex-col rounded-[20px] p-6"
               >
                 <span className="font-mono-code text-xs font-semibold text-[var(--accent-cyan)]">
                   {item.category}
@@ -54,7 +54,7 @@ export function Achievements() {
                 <p className="mt-1 text-xs text-[var(--text-muted)]">
                   {item.issuer} · {item.date}
                 </p>
-                <p className="mt-3 flex-1 text-sm text-[var(--text-secondary)]">
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--text-secondary)]">
                   {item.description}
                 </p>
                 {item.url && (
@@ -65,7 +65,7 @@ export function Achievements() {
                     className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-cyan)] hover:underline"
                   >
                     <span>Xem chứng nhận</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
+                    <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
                   </a>
                 )}
               </motion.article>
@@ -73,14 +73,14 @@ export function Achievements() {
           </div>
         ) : (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55 }}
-            className="surface-glass rounded-3xl border border-dashed border-[var(--border-strong)] p-8 text-center sm:p-10"
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45 }}
+            className="surface-card rounded-3xl border border-dashed border-[var(--border-control)]/55 p-8 text-center sm:p-10"
           >
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--border-strong)] bg-gradient-to-br from-[var(--accent-blue)]/15 via-[var(--accent-cyan)]/15 to-[var(--accent-purple)]/15 text-[var(--accent-cyan)]">
-              <Award className="h-6 w-6" />
+            <div className="chip-accent mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl">
+              <Award className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <h3 className="font-display text-xl font-bold text-[var(--text-primary)]">
               Đang cập nhật thành tựu &amp; chứng chỉ
@@ -88,21 +88,21 @@ export function Achievements() {
             <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
               Khu vực này được thiết kế sẵn và tuyệt đối không tự tạo thành tích giả. Bạn có thể
               thêm dữ liệu thực tế vào mảng{' '}
-              <code className="font-mono-code rounded bg-[var(--bg-secondary)] px-1.5 py-0.5 text-[var(--accent-cyan)]">
+              <code className="font-mono-code chip-neutral rounded px-1.5 py-0.5 text-[var(--accent-cyan)]">
                 achievementsList
               </code>{' '}
               trong <code className="font-mono-code">src/data/experience.ts</code>.
             </p>
 
-            <div className="mt-7 grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+            <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
               {achievementCategories.map((cat) => {
                 const Icon = iconMap[cat.icon];
                 return (
                   <div
                     key={cat.key}
-                    className="flex flex-col items-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/55 px-3 py-4"
+                    className="flex flex-col items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-4"
                   >
-                    <Icon className="h-5 w-5 text-[var(--accent-cyan)]" />
+                    <Icon className="h-5 w-5 text-[var(--accent-cyan)]" strokeWidth={1.75} aria-hidden="true" />
                     <span className="text-xs font-medium text-[var(--text-secondary)]">
                       {cat.label}
                     </span>

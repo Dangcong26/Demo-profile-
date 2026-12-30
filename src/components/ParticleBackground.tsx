@@ -29,7 +29,7 @@ export function ParticleBackground({ theme }: Props) {
     let width = 0;
     let height = 0;
     const particles: Particle[] = [];
-    const maxDistance = 128;
+    const maxDistance = 120;
 
     const resize = () => {
       const parent = canvas.parentElement;
@@ -43,23 +43,23 @@ export function ParticleBackground({ theme }: Props) {
 
     const seedParticles = () => {
       particles.length = 0;
-      const count = width < 640 ? 22 : width < 1024 ? 34 : 46;
+      const count = width < 640 ? 18 : width < 1024 ? 26 : 34;
       for (let i = 0; i < count; i += 1) {
         particles.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.34,
-          vy: (Math.random() - 0.5) * 0.34,
-          radius: Math.random() * 1.6 + 0.9,
-          alpha: Math.random() * 0.45 + 0.25,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: (Math.random() - 0.5) * 0.28,
+          radius: Math.random() * 1.4 + 0.8,
+          alpha: Math.random() * 0.4 + 0.2,
         });
       }
     };
 
     const draw = (move: boolean) => {
       ctx.clearRect(0, 0, width, height);
-      const dotColor = theme === 'dark' ? '56, 189, 248' : '37, 99, 235';
-      const lineColor = theme === 'dark' ? '96, 165, 250' : '37, 99, 235';
+      const dotColor = theme === 'dark' ? '56, 189, 248' : '29, 78, 216';
+      const lineColor = theme === 'dark' ? '96, 165, 250' : '29, 78, 216';
 
       for (let i = 0; i < particles.length; i += 1) {
         const p = particles[i];
@@ -81,12 +81,12 @@ export function ParticleBackground({ theme }: Props) {
           const dy = p.y - q.y;
           const dist = Math.hypot(dx, dy);
           if (dist < maxDistance) {
-            const opacity = (1 - dist / maxDistance) * (theme === 'dark' ? 0.16 : 0.11);
+            const opacity = (1 - dist / maxDistance) * (theme === 'dark' ? 0.13 : 0.08);
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
             ctx.strokeStyle = `rgba(${lineColor}, ${opacity})`;
-            ctx.lineWidth = 0.8;
+            ctx.lineWidth = 0.75;
             ctx.stroke();
           }
         }
@@ -123,7 +123,7 @@ export function ParticleBackground({ theme }: Props) {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-80"
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-75"
     />
   );
 }

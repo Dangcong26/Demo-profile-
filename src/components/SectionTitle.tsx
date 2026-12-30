@@ -19,30 +19,30 @@ export function SectionTitle({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.35 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className={isCenter ? 'mx-auto mb-14 max-w-2xl text-center' : 'mb-14 max-w-2xl'}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      className={isCenter ? 'mx-auto mb-12 max-w-2xl text-center' : 'mb-12 max-w-2xl'}
     >
       <div
-        className={`mb-4 inline-flex items-center gap-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-1.5 backdrop-blur-md ${
+        className={`chip-accent mb-4 inline-flex items-center gap-2 rounded-full px-3.5 py-1 ${
           isCenter ? 'mx-auto' : ''
         }`}
       >
-        <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-[var(--accent-blue)] to-[var(--accent-cyan)]" />
-        <span className="font-mono-code text-xs font-medium uppercase tracking-[0.14em] text-[var(--accent-cyan)]">
+        <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-cyan)]" aria-hidden="true" />
+        <span className="font-mono-code text-xs font-medium uppercase tracking-[0.12em]">
           {eyebrow}
         </span>
       </div>
 
-      <h2 className="font-display text-3xl font-bold leading-tight text-[var(--text-primary)] sm:text-4xl lg:text-[2.6rem]">
+      <h2 className="font-display text-balance text-3xl font-bold leading-[1.15] text-[var(--text-primary)] sm:text-4xl lg:text-[2.5rem]">
         {title}{' '}
         {highlight && <span className="text-gradient">{highlight}</span>}
       </h2>
 
       {description && (
-        <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)] sm:text-[1.03rem]">
+        <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-[var(--text-secondary)]">
           {description}
         </p>
       )}

@@ -11,17 +11,19 @@ import { Achievements } from './sections/Achievements';
 import { Interests } from './sections/Interests';
 import { Contact } from './sections/Contact';
 import { useTheme } from './hooks/useTheme';
+import { useThemeMetaSync } from './hooks/useThemeMetaSync';
 import { useActiveSection } from './hooks/useActiveSection';
 
 const sectionIds = navItems.map((item) => item.id);
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
+  useThemeMetaSync(theme);
   const activeSection = useActiveSection(sectionIds);
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
+      <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
         <Navbar
           activeSection={activeSection}
           theme={theme}

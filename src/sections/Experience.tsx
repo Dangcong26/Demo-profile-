@@ -6,13 +6,13 @@ import { Timeline, type TimelineEntry } from '../components/Timeline';
 const categoryIcon = (category: ExperienceItem['category']) => {
   switch (category) {
     case 'Academic Projects':
-      return <FolderGit2 className="h-3.5 w-3.5" />;
+      return <FolderGit2 className="h-3.5 w-3.5" strokeWidth={1.75} />;
     case 'Teamwork Experience':
-      return <Users className="h-3.5 w-3.5" />;
+      return <Users className="h-3.5 w-3.5" strokeWidth={1.75} />;
     case 'Software Development Practice':
-      return <Briefcase className="h-3.5 w-3.5" />;
+      return <Briefcase className="h-3.5 w-3.5" strokeWidth={1.75} />;
     case 'Research & Experimentation':
-      return <FlaskConical className="h-3.5 w-3.5" />;
+      return <FlaskConical className="h-3.5 w-3.5" strokeWidth={1.75} />;
   }
 };
 
@@ -29,8 +29,8 @@ export function Experience() {
   }));
 
   return (
-    <section id="experience" className="relative py-24 sm:py-28">
-      <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
+    <section id="experience" className="relative py-[72px] sm:py-[104px]">
+      <div className="mx-auto w-full max-w-4xl px-5 sm:px-8">
         <SectionTitle
           eyebrow="05 / Experience"
           title="Practice &"
@@ -40,9 +40,9 @@ export function Experience() {
 
         <Timeline items={entries} />
 
-        <p className="mt-6 pl-6 text-xs text-[var(--text-muted)] sm:pl-9">
+        <p className="mt-6 pl-7 text-xs text-[var(--text-muted)] sm:pl-10">
           * Các mốc có nhãn <span className="font-mono-code">[TỰ ĐIỀN]</span> có thể chỉnh sửa trực tiếp tại{' '}
-          <code className="font-mono-code rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[var(--text-secondary)]">
+          <code className="font-mono-code chip-neutral rounded px-1.5 py-0.5">
             src/data/experience.ts
           </code>
           .

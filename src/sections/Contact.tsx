@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
+  AlertCircle,
   Check,
   Copy,
   Facebook,
@@ -14,39 +15,33 @@ import { personalInfo } from '../data/personal';
 import { SectionTitle } from '../components/SectionTitle';
 import { ContactForm } from '../components/ContactForm';
 
+type CopyState = 'idle' | 'copied' | 'error';
+
 export function Contact() {
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<CopyState>('idle');
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(personalInfo.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
+      setCopyState('copied');
+      window.setTimeout(() => setCopyState('idle'), 2200);
     } catch {
-      setCopied(false);
+      setCopyState('error');
+      window.setTimeout(() => setCopyState('idle'), 2800);
     }
   };
 
   const socialIcon = (id: 'github' | 'linkedin' | 'facebook') => {
-    if (id === 'github') return <Github className="h-5 w-5" />;
-    if (id === 'linkedin') return <Linkedin className="h-5 w-5" />;
-    return <Facebook className="h-5 w-5" />;
+    if (id === 'github') return <Github className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />;
+    if (id === 'linkedin') return <Linkedin className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />;
+    return <Facebook className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />;
   };
 
   return (
     <section
       id="contact"
-      className="relative overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/45 py-24 sm:py-28"
+      className="relative overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)] py-[72px] sm:py-[104px]"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-[var(--accent-purple)]/14 blur-[120px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-[var(--accent-blue)]/14 blur-[120px]"
-      />
-
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8">
         <SectionTitle
           eyebrow="08 / Contact"
@@ -55,20 +50,20 @@ export function Contact() {
           description="Sẵn sàng trao đổi về cơ hội học tập, dự án phần mềm hoặc nghiên cứu AI / Machine Learning."
         />
 
-        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-          {/* Left info column */}
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+          {/* Left Info (5 cols) */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55 }}
-            className="space-y-4"
+            transition={{ duration: 0.45 }}
+            className="space-y-4 lg:col-span-5"
           >
-            {/* Email card */}
-            <div className="surface-glass flex items-center justify-between gap-4 rounded-2xl p-5">
+            {/* Email card with explicit copy feedback */}
+            <div className="surface-card flex items-center justify-between gap-4 rounded-[20px] p-5">
               <div className="flex min-w-0 items-center gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-500/10 text-[var(--accent-cyan)]">
-                  <Mail className="h-5 w-5" />
+                <span className="chip-accent flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
+                  <Mail className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
                   <p className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
@@ -85,17 +80,23 @@ export function Contact() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                aria-label="Sao chép địa chỉ email"
+                className="chip-neutral inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-accent)]"
               >
-                {copied ? (
+                {copyState === 'copied' ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-emerald-400" />
+                    <Check className="h-3.5 w-3.5" style={{ color: 'var(--status-success)' }} aria-hidden="true" />
                     <span>Đã chép</span>
+                  </>
+                ) : copyState === 'error' ? (
+                  <>
+                    <AlertCircle className="h-3.5 w-3.5" style={{ color: 'var(--status-danger)' }} aria-hidden="true" />
+                    <span>Lỗi chép</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="h-3.5 w-3.5" />
-                    <span>Copy</span>
+                    <Copy className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    <span>Sao chép</span>
                   </>
                 )}
               </button>
@@ -104,10 +105,10 @@ export function Contact() {
             {/* Phone */}
             <a
               href={`tel:${personalInfo.phone}`}
-              className="surface-glass flex items-center gap-4 rounded-2xl p-5 transition-colors hover:border-[var(--border-strong)]"
+              className="surface-card surface-card-interactive flex items-center gap-4 rounded-[20px] p-5"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-400/25 bg-blue-500/10 text-[var(--accent-blue)]">
-                <Phone className="h-5 w-5" />
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--accent-blue)]">
+                <Phone className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
               </span>
               <div>
                 <p className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
@@ -120,9 +121,9 @@ export function Contact() {
             </a>
 
             {/* Location */}
-            <div className="surface-glass flex items-center gap-4 rounded-2xl p-5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-purple-400/25 bg-purple-500/10 text-[var(--accent-purple)]">
-                <MapPin className="h-5 w-5" />
+            <div className="surface-card flex items-center gap-4 rounded-[20px] p-5">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--accent-indigo)]">
+                <MapPin className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
               </span>
               <div>
                 <p className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
@@ -135,7 +136,7 @@ export function Contact() {
             </div>
 
             {/* Social profiles */}
-            <div className="surface-glass rounded-2xl p-5">
+            <div className="surface-card rounded-[20px] p-5">
               <p className="font-mono-code mb-3.5 text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
                 Social Profiles
               </p>
@@ -147,7 +148,7 @@ export function Contact() {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/55 px-4 py-3 text-sm transition-colors hover:border-[var(--border-strong)] hover:text-[var(--accent-cyan)]"
+                      className="flex min-h-[46px] items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-3 text-sm transition-colors hover:border-[var(--border-accent)] hover:text-[var(--accent-cyan)]"
                     >
                       <span className="flex items-center gap-3 font-semibold text-[var(--text-primary)]">
                         <span className="text-[var(--accent-cyan)]">{socialIcon(social.id)}</span>
@@ -160,7 +161,7 @@ export function Contact() {
                   ) : (
                     <div
                       key={social.id}
-                      className="flex items-center justify-between rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-secondary)]/30 px-4 py-3 text-sm opacity-75"
+                      className="flex min-h-[46px] items-center justify-between rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-subtle)]/55 px-4 py-3 text-sm opacity-75"
                     >
                       <span className="flex items-center gap-3 font-medium text-[var(--text-secondary)]">
                         {socialIcon(social.id)}
@@ -176,12 +177,13 @@ export function Contact() {
             </div>
           </motion.div>
 
-          {/* Right form column */}
+          {/* Right Form (7 cols) */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, delay: 0.08 }}
+            transition={{ duration: 0.45, delay: 0.06 }}
+            className="lg:col-span-7"
           >
             <ContactForm />
           </motion.div>
