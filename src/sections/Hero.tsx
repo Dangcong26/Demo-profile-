@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
@@ -7,25 +6,23 @@ import {
   Linkedin,
   Mail,
   MapPin,
-  Terminal,
+  Sparkles,
 } from 'lucide-react';
 import { personalInfo, calculateAge } from '../data/personal';
-import { ParticleBackground } from '../components/ParticleBackground';
+import { HeroVisual } from '../components/HeroVisual';
 import { useTypingText } from '../hooks/useTypingText';
-import type { Theme } from '../hooks/useTheme';
 import { scrollToSection } from '../utils/scroll';
 
-interface HeroProps {
-  theme: Theme;
-}
-
-export function Hero({ theme }: HeroProps) {
+export function Hero() {
   const prefersReduced = useReducedMotion();
-  const [avatarFailed, setAvatarFailed] = useState(false);
   const typedRole = useTypingText(personalInfo.typingRoles, {
     disabled: Boolean(prefersReduced),
   });
   const age = calculateAge(personalInfo.birthISO);
+
+  const nameParts = personalInfo.fullName.trim().split(' ');
+  const lastName = nameParts.pop() ?? '';
+  const firstPart = nameParts.join(' ');
 
   const socialIcon = (id: 'github' | 'linkedin' | 'facebook') => {
     if (id === 'github') return <Github className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />;
@@ -36,92 +33,91 @@ export function Hero({ theme }: HeroProps) {
   return (
     <section
       id="home"
-      className="relative flex min-h-[calc(100vh-0px)] items-center overflow-hidden pb-16 pt-28 sm:pt-32"
+      className="relative flex min-h-screen flex-col justify-center overflow-hidden pb-16 pt-32 sm:pt-36 lg:pb-20"
     >
-      {/* Restrained background layers: subtle tech-grid + single drifting radial glow + light particle network */}
-      <div aria-hidden="true" className="bg-tech-grid pointer-events-none absolute inset-0 opacity-80" />
+      {/* Dramatic Ambient Backdrop */}
+      <div aria-hidden="true" className="bg-grid-masked pointer-events-none absolute inset-0" />
       <div
         aria-hidden="true"
-        className="animate-hero-glow pointer-events-none absolute right-[-8%] top-[6%] h-[30rem] w-[30rem] rounded-full bg-[var(--accent-primary)]/16 blur-[110px]"
+        className="pointer-events-none absolute left-1/2 top-[-14%] h-[34rem] w-[62rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#38BDF8]/25 via-[#BAE6FD]/35 to-[#0EA5E9]/20 blur-[110px]"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-[-10%] left-[-6%] h-[22rem] w-[22rem] rounded-full bg-[var(--accent-cyan)]/10 blur-[100px]"
-      />
-      <ParticleBackground theme={theme} />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left Copy (7 cols) */}
-          <div className="lg:col-span-7">
+        <div className="grid items-center gap-16 lg:grid-cols-12 lg:gap-12">
+          {/* Left Hero Copy */}
+          <div className="lg:col-span-6">
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="chip-accent mb-6 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5"
+              className="chip-accent mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 backdrop-blur-md"
             >
-              <Terminal className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-              <span className="font-mono-code text-xs font-medium tracking-wide">
-                {personalInfo.universityShort} · {personalInfo.cohort} · {personalInfo.major}
+              <Sparkles className="h-3.5 w-3.5 text-[#0284C7] dark:text-[#38BDF8]" strokeWidth={1.9} aria-hidden="true" />
+              <span className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.12em]">
+                {personalInfo.universityShort} · {personalInfo.cohort}
               </span>
             </motion.div>
 
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className="font-mono-code text-sm font-medium text-[var(--accent-cyan)] sm:text-base"
+              transition={{ duration: 0.45, delay: 0.05 }}
+              className="font-mono-code text-sm font-medium text-[var(--highlight-text)] sm:text-base"
             >
               {personalInfo.greeting}
             </motion.p>
 
+            {/* Bold oversized name focal point */}
             <motion.h1
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display mt-2 text-balance text-4xl font-bold leading-[1.08] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[4rem]"
+              transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display mt-2 text-balance text-5xl font-extrabold leading-[1.04] tracking-[-0.04em] text-[var(--text-main)] sm:text-6xl lg:text-[4.35rem]"
             >
-              {personalInfo.fullName}
-              <span className="text-[var(--accent-cyan)]">.</span>
+              {firstPart}{' '}
+              <span className="text-gradient">{lastName}</span>
+              <span className="text-[#0EA5E9]">.</span>
             </motion.h1>
 
+            {/* Typing role line with electric highlight */}
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 min-h-[2rem]"
+              transition={{ duration: 0.48, delay: 0.16 }}
+              className="mt-5 min-h-[2.2rem]"
             >
-              <p className="font-display text-lg font-semibold text-[var(--text-secondary)] sm:text-xl lg:text-[1.45rem]">
-                <span className="text-gradient">{typedRole}</span>
+              <p className="font-display text-xl font-bold text-[var(--text-main)] sm:text-2xl">
+                <span className="text-[var(--indigo-text)]">{typedRole}</span>
                 {!prefersReduced && <span className="typing-cursor" aria-hidden="true" />}
               </p>
             </motion.div>
 
+            {/* Concise value statement */}
             <motion.p
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-5 max-w-[58ch] text-base leading-relaxed text-[var(--text-secondary)] sm:text-[1.06rem]"
+              transition={{ duration: 0.48, delay: 0.22 }}
+              className="mt-5 max-w-[54ch] text-base leading-relaxed text-[var(--text-secondary)] sm:text-[1.06rem]"
             >
               {personalInfo.heroIntro}
             </motion.p>
 
-            {/* WCAG-AA Primary & Secondary CTAs */}
+            {/* High-impact Dual CTAs */}
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-8 flex flex-wrap items-center gap-3.5"
+              transition={{ duration: 0.48, delay: 0.28 }}
+              className="mt-9 flex flex-wrap items-center gap-4"
             >
               <button
                 type="button"
                 onClick={() => scrollToSection('projects')}
-                className="group inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-primary-hover)]"
+                className="btn-gradient group inline-flex min-h-[50px] items-center gap-2.5 rounded-xl px-7 py-3.5 text-sm font-semibold"
               >
-                <span>View Projects</span>
+                <span>View My Projects</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                  strokeWidth={2}
+                  strokeWidth={2.2}
                   aria-hidden="true"
                 />
               </button>
@@ -129,19 +125,19 @@ export function Hero({ theme }: HeroProps) {
               <button
                 type="button"
                 onClick={() => scrollToSection('contact')}
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-6 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors duration-200 hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)]"
+                className="inline-flex min-h-[50px] items-center gap-2.5 rounded-xl border border-[var(--border-control)] bg-[var(--bg-card)]/70 px-7 py-3.5 text-sm font-semibold text-[var(--text-main)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--highlight)] hover:text-[var(--highlight-text)]"
               >
-                <Mail className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                <Mail className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
                 <span>Contact Me</span>
               </button>
             </motion.div>
 
-            {/* Social Links & Quick Meta */}
+            {/* Social Row */}
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-9 flex flex-wrap items-center gap-5 border-t border-[var(--border-subtle)] pt-6"
+              transition={{ duration: 0.48, delay: 0.34 }}
+              className="mt-10 flex flex-wrap items-center gap-4"
             >
               <div className="flex items-center gap-2.5">
                 {personalInfo.socials.map((social) =>
@@ -153,7 +149,7 @@ export function Hero({ theme }: HeroProps) {
                       rel="noopener noreferrer"
                       aria-label={`${social.label} — ${social.handle}`}
                       title={`${social.label} (${social.handle})`}
-                      className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors duration-200 hover:border-[var(--border-accent)] hover:text-[var(--accent-cyan)] sm:h-10 sm:w-10"
+                      className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-secondary)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-glow)] hover:text-[var(--highlight-text)]"
                     >
                       {socialIcon(social.id)}
                     </a>
@@ -162,7 +158,7 @@ export function Hero({ theme }: HeroProps) {
                       key={social.id}
                       title={`${social.label}: chưa cập nhật link trong src/data/personal.ts`}
                       aria-label={`${social.label} chưa cập nhật`}
-                      className="flex h-11 w-11 cursor-default items-center justify-center rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] opacity-65 sm:h-10 sm:w-10"
+                      className="flex h-11 w-11 cursor-default items-center justify-center rounded-xl border border-dashed border-[var(--border)] bg-[var(--bg-card)]/50 text-[var(--text-secondary)] opacity-55"
                     >
                       {socialIcon(social.id)}
                     </span>
@@ -170,88 +166,61 @@ export function Hero({ theme }: HeroProps) {
                 )}
               </div>
 
-              <span className="hidden h-5 w-px bg-[var(--border-subtle)] sm:block" aria-hidden="true" />
+              <span className="hidden h-5 w-px bg-[var(--border)] sm:block" aria-hidden="true" />
 
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-[var(--text-muted)]">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-[var(--accent-cyan)]" strokeWidth={1.75} aria-hidden="true" />
-                  {personalInfo.address}
-                </span>
-                <span className="font-mono-code">
-                  {personalInfo.birthDate} ({age} tuổi)
-                </span>
-              </div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)]">
+                <MapPin className="h-3.5 w-3.5 text-[#0284C7] dark:text-[#38BDF8]" strokeWidth={1.8} aria-hidden="true" />
+                {personalInfo.address}
+              </span>
             </motion.div>
           </div>
 
-          {/* Right Avatar Focal Point (5 cols) */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="relative mx-auto flex w-full max-w-[340px] items-center justify-center lg:col-span-5 lg:max-w-[390px]"
-          >
-            {/* Subtle frame ring */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 rounded-full border border-[var(--border-subtle)]"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-4 rounded-full bg-[var(--accent-primary)]/14 blur-2xl"
-            />
-
-            <div className="relative aspect-square w-[84%] rounded-full border-2 border-[var(--border-accent)] bg-[var(--bg-surface)] p-1.5 shadow-[var(--shadow-card)]">
-              <div className="relative h-full w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
-                {!avatarFailed ? (
-                  <img
-                    src={personalInfo.avatarUrl}
-                    alt={`Ảnh đại diện của ${personalInfo.fullName}`}
-                    onError={() => setAvatarFailed(true)}
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
-                  />
-                ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center bg-[var(--bg-elevated)] p-6 text-center">
-                    <span className="font-display text-gradient text-5xl font-bold tracking-wider">
-                      {personalInfo.monogram}
-                    </span>
-                    <span className="mt-2 font-display text-base font-semibold text-[var(--text-primary)]">
-                      {personalInfo.siteName}
-                    </span>
-                    <a
-                      href={personalInfo.avatarSourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 text-xs text-[var(--accent-cyan)] underline underline-offset-2"
-                    >
-                      Mở ảnh Google Drive
-                    </a>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Two restrained floating glass metadata chips */}
-            <div className="surface-glass absolute -left-1 top-7 hidden rounded-[12px] px-3.5 py-2.5 sm:block">
-              <p className="font-mono-code text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-                Focus
-              </p>
-              <p className="font-display text-xs font-bold text-[var(--text-primary)]">
-                Software · AI / ML
-              </p>
-            </div>
-
-            <div className="surface-glass absolute -right-1 bottom-7 hidden rounded-[12px] px-3.5 py-2.5 sm:block">
-              <p className="font-mono-code text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-                Cohort
-              </p>
-              <p className="font-display text-xs font-bold text-[var(--accent-cyan)]">
-                {personalInfo.universityShort} · {personalInfo.cohort}
-              </p>
-            </div>
-          </motion.div>
+          {/* Right Abstract Tech Graphic + Orb + Avatar */}
+          <div className="lg:col-span-6 lg:pl-4">
+            <HeroVisual />
+          </div>
         </div>
+
+        {/* Bottom Architectural Identity Ribbon */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.42 }}
+          className="bento-card mt-16 grid grid-cols-2 gap-6 rounded-2xl p-5 sm:p-6 lg:mt-20 lg:grid-cols-4"
+        >
+          <div>
+            <p className="font-mono-code text-[10.5px] uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+              University
+            </p>
+            <p className="font-display mt-1 text-sm font-bold text-[var(--text-main)] sm:text-base">
+              {personalInfo.universityShort} · ĐHQGHN
+            </p>
+          </div>
+          <div>
+            <p className="font-mono-code text-[10.5px] uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+              Major &amp; Cohort
+            </p>
+            <p className="font-display mt-1 text-sm font-bold text-[var(--text-main)] sm:text-base">
+              {personalInfo.major} · {personalInfo.cohort}
+            </p>
+          </div>
+          <div>
+            <p className="font-mono-code text-[10.5px] uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+              Core Focus
+            </p>
+            <p className="font-display mt-1 text-sm font-bold text-[var(--indigo-text)] sm:text-base">
+              Software Eng &amp; AI/ML
+            </p>
+          </div>
+          <div>
+            <p className="font-mono-code text-[10.5px] uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+              Born
+            </p>
+            <p className="font-display mt-1 text-sm font-bold text-[var(--text-main)] sm:text-base">
+              {personalInfo.birthDate} ({age} tuổi)
+            </p>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

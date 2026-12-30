@@ -46,7 +46,7 @@ export function Interests() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.42, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
-                className={`surface-card surface-card-interactive group flex flex-col rounded-[20px] p-6 ${
+                className={`bento-card bento-card-hover group flex flex-col rounded-3xl p-6 ${
                   isTopRow ? 'lg:col-span-4' : 'lg:col-span-3'
                 } ${isLastTablet ? 'sm:col-span-2 lg:col-span-3' : ''}`}
               >

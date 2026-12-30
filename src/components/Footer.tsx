@@ -8,7 +8,7 @@ export function Footer() {
   const github = personalInfo.socials.find((s) => s.id === 'github');
 
   return (
-    <footer className="relative border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-10">
+    <footer className="relative border-t border-[var(--border)] bg-[var(--bg-main)] py-10">
       <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-6 px-5 sm:px-8 md:flex-row">
         <div className="text-center md:text-left">
           <a
@@ -17,12 +17,12 @@ export function Footer() {
               e.preventDefault();
               scrollToSection('home');
             }}
-            className="font-display text-lg font-bold text-[var(--text-primary)]"
+            className="font-display text-lg font-extrabold text-[var(--text-main)]"
           >
             {personalInfo.siteName}
-            <span className="text-[var(--accent-cyan)]">.</span>
+            <span className="text-gradient">.</span>
           </a>
-          <p className="mt-1 text-xs text-[var(--text-muted)]">
+          <p className="mt-1 text-xs text-[var(--text-secondary)]">
             © {year} {personalInfo.fullName} · {personalInfo.universityShort} ({personalInfo.cohort})
           </p>
         </div>
@@ -39,7 +39,7 @@ export function Footer() {
                 e.preventDefault();
                 scrollToSection(item.id);
               }}
-              className="transition-colors hover:text-[var(--accent-cyan)]"
+              className="transition-colors hover:text-[var(--highlight-text)]"
             >
               {item.label}
             </a>
@@ -53,25 +53,25 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-accent)] hover:text-[var(--text-primary)]"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-glow)] hover:text-[var(--text-main)]"
             >
-              <Github className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              <Github className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
             </a>
           )}
           <a
             href={`mailto:${personalInfo.email}`}
             aria-label="Email"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-accent)] hover:text-[var(--text-primary)]"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-glow)] hover:text-[var(--text-main)]"
           >
-            <Mail className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            <Mail className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
           </a>
           <button
             type="button"
             onClick={() => scrollToSection('home')}
             aria-label="Lên đầu trang"
-            className="chip-accent flex h-10 w-10 items-center justify-center rounded-xl transition-transform hover:-translate-y-0.5"
+            className="btn-gradient flex h-10 w-10 items-center justify-center rounded-xl"
           >
-            <ArrowUp className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+            <ArrowUp className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
           </button>
         </div>
       </div>

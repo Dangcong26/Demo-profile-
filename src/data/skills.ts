@@ -5,7 +5,7 @@
  * ============================================================
  */
 
-export type SkillAccent = 'blue' | 'cyan' | 'indigo' | 'slate';
+export type SkillAccent = 'indigo' | 'violet' | 'cyan';
 
 export interface SkillGroup {
   id: string;
@@ -25,7 +25,7 @@ export const skillGroups: SkillGroup[] = [
     title: 'Programming Languages',
     subtitle: 'Ngôn ngữ nền tảng cho thuật toán, web và AI/ML',
     icon: 'code',
-    accent: 'blue',
+    accent: 'indigo',
     bentoSpan: 'half',
     items: [
       { name: 'C++' },
@@ -37,10 +37,10 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     id: 'ai-ml',
-    title: 'AI / ML',
+    title: 'AI / Machine Learning',
     subtitle: 'Kiến thức học máy và các mô hình phân loại đã thử nghiệm',
     icon: 'brain',
-    accent: 'indigo',
+    accent: 'violet',
     bentoSpan: 'half',
     items: [
       { name: 'Machine Learning' },
@@ -53,7 +53,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     id: 'frontend',
-    title: 'Frontend',
+    title: 'Frontend Development',
     subtitle: 'Xây dựng giao diện web responsive',
     icon: 'layout',
     accent: 'cyan',
@@ -66,10 +66,10 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     id: 'backend',
-    title: 'Backend',
+    title: 'Backend Development',
     subtitle: 'Phát triển REST API & dịch vụ máy chủ',
     icon: 'server',
-    accent: 'blue',
+    accent: 'indigo',
     bentoSpan: 'quarter',
     items: [
       { name: 'Node.js' },
@@ -90,10 +90,10 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     id: 'tools',
-    title: 'Tools',
+    title: 'Development Tools',
     subtitle: 'Quản lý mã nguồn, IDE và thiết kế',
     icon: 'wrench',
-    accent: 'slate',
+    accent: 'violet',
     bentoSpan: 'quarter',
     items: [
       { name: 'Git' },

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { personalInfo } from '../data/personal';
 import type { Theme } from '../hooks/useTheme';
 import { scrollToSection } from '../utils/scroll';
@@ -58,39 +58,39 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
   };
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 h-[72px] transition-colors duration-250 ${
-        scrolled
-          ? 'border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-xl'
-          : 'border-b border-transparent bg-transparent'
-      }`}
-    >
-      <div className="mx-auto flex h-full w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-        {/* Brand Logo */}
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
+      <div
+        className={`mx-auto flex h-[64px] w-full max-w-6xl items-center justify-between gap-4 rounded-2xl px-4 transition-all duration-300 sm:px-5 ${
+          scrolled
+            ? 'surface-glass shadow-[0_12px_36px_-18px_rgba(2,132,199,0.28)]'
+            : 'border border-transparent bg-transparent'
+        }`}
+      >
+        {/* Brand Logo with vibrant gradient mark */}
         <a
           href="#home"
           onClick={(e) => {
             e.preventDefault();
             handleNavClick('home');
           }}
-          className="group flex min-h-[44px] items-center gap-2.5 rounded-lg pr-1"
+          className="group flex min-h-[44px] items-center gap-3 rounded-xl pr-1"
           aria-label={`${personalInfo.siteName} — Về đầu trang`}
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--border-accent)] bg-[var(--bg-surface)] font-display text-xs font-bold tracking-wider text-[var(--accent-cyan)] transition-colors duration-200 group-hover:bg-[var(--accent-primary)] group-hover:text-white">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#075985] via-[#0284C7] to-[#38BDF8] font-display text-xs font-extrabold tracking-wider text-white shadow-[0_6px_18px_-6px_rgba(2,132,199,0.55)] transition-transform duration-200 group-hover:scale-105">
             {personalInfo.monogram}
           </span>
-          <span className="font-display text-lg font-bold tracking-tight text-[var(--text-primary)]">
+          <span className="font-display text-lg font-extrabold tracking-tight text-[var(--text-main)]">
             {personalInfo.siteName}
-            <span className="text-[var(--accent-cyan)]">.</span>
+            <span className="text-gradient">.</span>
           </span>
         </a>
 
-        {/* Desktop Nav — isolated stacking context prevents -z-10 pill clipping */}
+        {/* Desktop Nav Links */}
         <nav
           aria-label="Điều hướng chính"
-          className="isolate hidden items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-glass)] px-1.5 py-1.5 backdrop-blur-md lg:flex"
+          className="isolate hidden items-center gap-0.5 lg:flex"
         >
-          {navItems.map((item) => {
+          {navItems.slice(0, -1).map((item) => {
             const isActive = activeSection === item.id;
             return (
               <a
@@ -101,17 +101,17 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
                   e.preventDefault();
                   handleNavClick(item.id);
                 }}
-                className={`relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-200 ${
+                className={`relative rounded-xl px-3.5 py-2 text-[13.5px] font-medium transition-colors duration-200 ${
                   isActive
-                    ? 'text-[var(--text-primary)]'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    ? 'text-[var(--text-main)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-main)]'
                 }`}
               >
                 {isActive && (
                   <motion.span
-                    layoutId="activeNavIndicator"
+                    layoutId="activeNavGlow"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 -z-10 rounded-full border border-[var(--border-accent)] bg-[var(--badge-bg)]"
+                    className="absolute inset-0 -z-10 rounded-xl border border-[var(--border-glow)] bg-[var(--badge-bg)]"
                   />
                 )}
                 {item.label}
@@ -120,45 +120,57 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
           })}
         </nav>
 
-        {/* Actions */}
+        {/* Right Controls */}
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={onToggleTheme}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors duration-200 hover:border-[var(--border-accent)] hover:text-[var(--accent-cyan)] sm:h-10 sm:w-10"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-card)]/75 text-[var(--text-main)] transition-colors hover:border-[var(--border-glow)] hover:text-[var(--highlight-text)]"
             aria-label={theme === 'dark' ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'}
             title={theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
                 key={theme}
-                initial={{ rotate: -45, opacity: 0, scale: 0.8 }}
+                initial={{ rotate: -45, opacity: 0, scale: 0.78 }}
                 animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                exit={{ rotate: 45, opacity: 0, scale: 0.8 }}
+                exit={{ rotate: 45, opacity: 0, scale: 0.78 }}
                 transition={{ duration: 0.16 }}
                 className="flex items-center justify-center"
               >
                 {theme === 'dark' ? (
-                  <Sun className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
+                  <Sun className="h-[17px] w-[17px]" strokeWidth={1.8} aria-hidden="true" />
                 ) : (
-                  <Moon className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
+                  <Moon className="h-[17px] w-[17px]" strokeWidth={1.8} aria-hidden="true" />
                 )}
               </motion.span>
             </AnimatePresence>
           </button>
 
+          <a
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('contact');
+            }}
+            className="btn-gradient hidden items-center gap-1.5 rounded-xl px-4 py-2 text-[13.5px] font-semibold lg:inline-flex"
+          >
+            <span>Contact</span>
+            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
+          </a>
+
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors duration-200 hover:border-[var(--border-accent)] lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-card)]/75 text-[var(--text-main)] transition-colors hover:border-[var(--border-glow)] lg:hidden"
             aria-label={mobileOpen ? 'Đóng menu' : 'Mở menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
           >
             {mobileOpen ? (
-              <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+              <X className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
             ) : (
-              <Menu className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+              <Menu className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
             )}
           </button>
         </div>
@@ -174,17 +186,17 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 top-[72px] z-40 bg-[var(--bg-overlay)] backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-40 bg-[var(--bg-overlay)] backdrop-blur-sm lg:hidden"
               aria-hidden="true"
             />
             <motion.nav
               id="mobile-navigation"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
+              initial={{ opacity: 0, y: -12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               aria-label="Menu di động"
-              className="fixed inset-x-4 top-[84px] z-50 rounded-[20px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-modal)] lg:hidden"
+              className="fixed inset-x-4 top-[88px] z-50 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-3 shadow-[var(--shadow-modal)] lg:hidden"
             >
               <ul className="flex flex-col gap-1">
                 {navItems.map((item) => {
@@ -201,12 +213,12 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
                         className={`flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
                           isActive
                             ? 'chip-accent'
-                            : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
+                            : 'text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] hover:text-[var(--text-main)]'
                         }`}
                       >
                         <span>{item.label}</span>
                         {isActive && (
-                          <span className="h-2 w-2 rounded-full bg-[var(--accent-cyan)]" aria-hidden="true" />
+                          <span className="h-2 w-2 rounded-full bg-[#0284C7]" aria-hidden="true" />
                         )}
                       </a>
                     </li>

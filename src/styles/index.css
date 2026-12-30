@@ -3,128 +3,141 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* =========================================================
-   CongHai — Design System Tokens (per design-system/MASTER.md)
-   Typography: Be Vietnam Pro (vietnamese subset) + JetBrains Mono
-   Palette: Midnight Navy + Electric/Sky Blue (WCAG 2.1 AA/AAA)
+   CongHai — White & Sky Blue Design System (Default: Light)
+   Direction: Crisp Airy SaaS · Sky Blue · Clean Bento Grid
+   Typography: Manrope (display, vietnamese) + Inter + JetBrains Mono
    ========================================================= */
 :root {
-  --font-display: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-display: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', 'Manrope', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  --header-height: 72px;
+  --header-height: 80px;
 
-  /* Light Theme Tokens */
-  --bg-canvas: #f8fafc;
-  --bg-subtle: #f1f5f9;
-  --bg-surface: #ffffff;
+  /* Default: White & Sky Blue */
+  --bg-main: #f8fbff;
+  --bg-secondary: #eef6ff;
+  --bg-card: #ffffff;
   --bg-elevated: #ffffff;
-  --bg-glass: rgba(255, 255, 255, 0.86);
-  --bg-overlay: rgba(15, 23, 42, 0.56);
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --bg-overlay: rgba(12, 31, 56, 0.52);
 
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #475569;
+  --primary: #0369a1;
+  --primary-hover: #075985;
+  --secondary-accent: #0ea5e9;
+  --highlight: #38bdf8;
+  --highlight-text: #0369a1;
+  --sky-text: #0369a1;
+  --sky-deep: #075985;
 
-  --accent-primary: #1d4ed8;
-  --accent-primary-hover: #1e40af;
-  --accent-blue: #1d4ed8;
-  --accent-cyan: #0369a1;
-  --accent-indigo: #4338ca;
+  --text-main: #0c1f38;
+  --text-secondary: #334e68;
+  --text-muted: #4b6584;
 
-  --border-subtle: #e2e8f0;
+  --border: #d9eaf8;
   --border-control: #64748b;
-  --border-accent: rgba(29, 78, 216, 0.42);
-  --ring-focus: #1d4ed8;
+  --border-glow: rgba(14, 165, 233, 0.45);
 
-  --badge-bg: #dbeafe;
-  --badge-text: #1e40af;
-  --badge-border: rgba(30, 64, 175, 0.22);
+  --badge-bg: #e0f2fe;
+  --badge-text: #0369a1;
+  --badge-border: rgba(2, 132, 199, 0.24);
 
   --status-success: #15803d;
   --status-success-bg: #f0fdf4;
   --status-success-border: rgba(21, 128, 61, 0.35);
-
   --status-warning: #b45309;
   --status-warning-bg: #fffbeb;
   --status-warning-border: rgba(180, 83, 9, 0.38);
-
   --status-danger: #b91c1c;
   --status-danger-bg: #fef2f2;
   --status-danger-border: rgba(185, 28, 28, 0.38);
 
-  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 12px 28px -18px rgba(15, 23, 42, 0.14);
-  --shadow-card-hover: 0 16px 36px -18px rgba(29, 78, 216, 0.2);
-  --shadow-modal: 0 28px 70px -20px rgba(15, 23, 42, 0.35);
-  --grid-line: rgba(29, 78, 216, 0.045);
+  --shadow-card: 0 1px 3px rgba(12, 31, 56, 0.04), 0 16px 38px -22px rgba(2, 132, 199, 0.16);
+  --shadow-card-hover: 0 22px 48px -20px rgba(14, 165, 233, 0.28), 0 0 0 1px rgba(14, 165, 233, 0.28);
+  --shadow-modal: 0 32px 80px -20px rgba(12, 31, 56, 0.3);
+  --grid-line: rgba(14, 165, 233, 0.09);
+  --card-sheen: rgba(255, 255, 255, 0.9);
 
-  /* Backward-compatible aliases */
-  --bg-primary: var(--bg-canvas);
-  --bg-secondary: var(--bg-subtle);
-  --bg-solid: var(--bg-surface);
-  --border-strong: var(--border-accent);
-  --accent-purple: var(--accent-indigo);
+  /* Compatibility aliases */
+  --bg-canvas: var(--bg-main);
+  --bg-subtle: var(--bg-secondary);
+  --bg-surface: var(--bg-card);
+  --text-primary: var(--text-main);
+  --accent-primary: var(--primary);
+  --accent-primary-hover: var(--primary-hover);
+  --accent-blue: var(--primary);
+  --accent-cyan: var(--highlight-text);
+  --accent-indigo: var(--sky-deep);
+  --indigo-text: var(--sky-text);
+  --violet-text: var(--sky-deep);
+  --border-subtle: var(--border);
+  --border-accent: var(--border-glow);
+  --ring-focus: #0284c7;
 }
 
 .dark {
-  /* Dark Navy / Midnight Blue Default */
-  --bg-canvas: #070b14;
-  --bg-subtle: #0a1020;
-  --bg-surface: #0d1424;
-  --bg-elevated: #131c31;
-  --bg-glass: rgba(13, 20, 36, 0.78);
-  --bg-overlay: rgba(2, 6, 23, 0.82);
+  /* Optional Dark Sky-Slate Theme (toggleable from Navbar) */
+  --bg-main: #08111f;
+  --bg-secondary: #0d1a2e;
+  --bg-card: #12233d;
+  --bg-elevated: #172b4a;
+  --bg-glass: rgba(13, 26, 46, 0.78);
+  --bg-overlay: rgba(4, 10, 20, 0.84);
 
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --primary: #0369a1;
+  --primary-hover: #0284c7;
+  --secondary-accent: #38bdf8;
+  --highlight: #7dd3fc;
+  --highlight-text: #38bdf8;
+  --sky-text: #7dd3fc;
+  --sky-deep: #38bdf8;
 
-  --accent-primary: #2563eb;
-  --accent-primary-hover: #1d4ed8;
-  --accent-blue: #60a5fa;
-  --accent-cyan: #38bdf8;
-  --accent-indigo: #818cf8;
+  --text-main: #f8fbff;
+  --text-secondary: #b9d2ea;
+  --text-muted: #93b4d4;
 
-  --border-subtle: #1e293b;
-  --border-control: #64748b;
-  --border-accent: rgba(56, 189, 248, 0.45);
-  --ring-focus: #38bdf8;
+  --border: rgba(125, 211, 252, 0.16);
+  --border-control: rgba(125, 211, 252, 0.36);
+  --border-glow: rgba(56, 189, 248, 0.45);
 
-  --badge-bg: rgba(30, 58, 138, 0.55);
-  --badge-text: #93c5fd;
-  --badge-border: rgba(96, 165, 250, 0.32);
+  --badge-bg: rgba(14, 165, 233, 0.18);
+  --badge-text: #bae6fd;
+  --badge-border: rgba(56, 189, 248, 0.34);
 
   --status-success: #4ade80;
-  --status-success-bg: rgba(20, 83, 45, 0.28);
+  --status-success-bg: rgba(20, 83, 45, 0.32);
   --status-success-border: rgba(74, 222, 128, 0.38);
-
   --status-warning: #fbbf24;
-  --status-warning-bg: rgba(120, 53, 15, 0.28);
-  --status-warning-border: rgba(251, 191, 36, 0.4);
-
+  --status-warning-bg: rgba(120, 53, 15, 0.32);
+  --status-warning-border: rgba(251, 191, 36, 0.42);
   --status-danger: #f87171;
-  --status-danger-bg: rgba(127, 29, 29, 0.3);
-  --status-danger-border: rgba(248, 113, 113, 0.42);
+  --status-danger-bg: rgba(127, 29, 29, 0.34);
+  --status-danger-border: rgba(248, 113, 113, 0.44);
 
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.025) inset, 0 18px 40px -28px rgba(0, 0, 0, 0.72);
-  --shadow-card-hover: 0 14px 36px -14px rgba(37, 99, 235, 0.28);
-  --shadow-modal: 0 32px 80px -18px rgba(0, 0, 0, 0.85);
-  --grid-line: rgba(56, 189, 248, 0.04);
+  --shadow-card: 0 20px 50px -28px rgba(0, 0, 0, 0.78);
+  --shadow-card-hover: 0 24px 60px -20px rgba(14, 165, 233, 0.28), 0 0 0 1px rgba(56, 189, 248, 0.28);
+  --shadow-modal: 0 36px 90px -18px rgba(0, 0, 0, 0.88);
+  --grid-line: rgba(56, 189, 248, 0.06);
+  --card-sheen: rgba(255, 255, 255, 0.05);
+
+  --indigo-text: var(--sky-text);
+  --violet-text: var(--sky-deep);
+  --ring-focus: #38bdf8;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 88px;
+    scroll-padding-top: 96px;
     font-family: var(--font-sans);
-    background-color: var(--bg-canvas);
-    color: var(--text-primary);
+    background-color: var(--bg-main);
+    color: var(--text-main);
     overflow-x: clip;
   }
 
   body {
-    background-color: var(--bg-canvas);
-    color: var(--text-primary);
+    background-color: var(--bg-main);
+    color: var(--text-main);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -133,11 +146,7 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
-  }
-
-  button, a, input, textarea {
-    outline-color: var(--ring-focus);
+    letter-spacing: -0.03em;
   }
 
   :focus-visible {
@@ -146,12 +155,11 @@
   }
 
   ::selection {
-    background-color: rgba(56, 189, 248, 0.24);
+    background-color: rgba(14, 165, 233, 0.22);
     color: inherit;
   }
 }
 
-/* Typography & Utility classes */
 .font-display {
   font-family: var(--font-display);
 }
@@ -160,44 +168,77 @@
   font-family: var(--font-mono);
 }
 
-/* Standard crisp card surface (NO heavy GPU blur on scrolling grids) */
-.surface-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
-  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease, background-color 0.22s ease;
-}
-
-.surface-card-interactive:hover {
-  border-color: var(--border-accent);
-  box-shadow: var(--shadow-card-hover);
-}
-
-/* Reserved selectively for Navbar scrolled, Hero floating chips & Modal overlays */
-.surface-glass {
-  background-color: var(--bg-glass);
-  border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: var(--shadow-card);
-}
-
-/* High-contrast gradient text (strictly for large display headings ≥ 32px) */
+/* Signature Sky Blue Gradient Text (for large headings) */
 .text-gradient {
-  background: linear-gradient(110deg, var(--accent-blue) 0%, var(--accent-cyan) 55%, var(--accent-indigo) 100%);
+  background: linear-gradient(108deg, #075985 0%, #0284c7 52%, #0ea5e9 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.bg-tech-grid {
+.dark .text-gradient {
+  background: linear-gradient(108deg, #e0f2fe 0%, #7dd3fc 48%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* WCAG-AA Sky Blue Primary CTA Button (white on #0369A1 = 5.93:1) */
+.btn-gradient {
+  background: linear-gradient(110deg, #075985 0%, #0369a1 60%, #0284c7 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 12px 26px -10px rgba(2, 132, 199, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-gradient:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 18px 34px -10px rgba(2, 132, 199, 0.52);
+}
+
+.btn-gradient:active {
+  transform: translateY(0);
+}
+
+/* Crisp White / Sky-Bordered Bento Card */
+.bento-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 var(--card-sheen), var(--shadow-card);
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.bento-card-hover:hover {
+  border-color: var(--border-glow);
+  box-shadow: inset 0 1px 0 var(--card-sheen), var(--shadow-card-hover);
+}
+
+/* Frosted Glass Navbar & Floating Chips */
+.surface-glass {
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px 0 var(--card-sheen), var(--shadow-card);
+}
+
+/* Airy Sky Grid Background */
+.bg-grid-masked {
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 56px 56px;
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse 82% 72% at 50% 35%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 82% 72% at 50% 35%, #000 30%, transparent 100%);
 }
 
-/* Consistent semantic chip */
+/* Semantic Chips */
 .chip-accent {
   background-color: var(--badge-bg);
   color: var(--badge-text);
@@ -205,19 +246,20 @@
 }
 
 .chip-neutral {
-  background-color: var(--bg-subtle);
+  background-color: var(--bg-secondary);
   color: var(--text-secondary);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border);
 }
 
-/* Restrained Hero ambient animations */
-@keyframes hero-glow-drift {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(2%, -2.5%, 0) scale(1.04);
-  }
+/* Subtle Sky Orb Animations */
+@keyframes orb-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(16px, -20px, 0) scale(1.05); }
+}
+
+@keyframes orb-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 @keyframes blink-cursor {
@@ -225,48 +267,37 @@
   50%, 100% { opacity: 0; }
 }
 
-.animate-hero-glow {
-  animation: hero-glow-drift 18s ease-in-out infinite;
-}
+.animate-orb-float { animation: orb-float 14s ease-in-out infinite; }
+.animate-orb-float-slow { animation: orb-float 19s ease-in-out infinite reverse; }
+.animate-orb-spin { animation: orb-spin 26s linear infinite; }
 
 .typing-cursor {
   display: inline-block;
-  width: 2px;
-  height: 1.05em;
-  margin-left: 3px;
+  width: 2.5px;
+  height: 1.02em;
+  margin-left: 4px;
   vertical-align: -0.14em;
-  background-color: var(--accent-cyan);
+  border-radius: 2px;
+  background: linear-gradient(180deg, #0284c7, #38bdf8);
   animation: blink-cursor 1s steps(1) infinite;
 }
 
-/* Strict Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .animate-hero-glow,
-  .typing-cursor {
-    animation: none !important;
-  }
-  .surface-card {
-    transition: none;
-  }
+  html { scroll-behavior: auto; }
+  .animate-orb-float,
+  .animate-orb-float-slow,
+  .animate-orb-spin,
+  .typing-cursor { animation: none !important; }
+  .bento-card { transition: none; }
 }
 
-/* Subtle scrollbar */
-::-webkit-scrollbar {
-  width: 9px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-canvas);
-}
-
+/* Sky-tinted scrollbar */
+::-webkit-scrollbar { width: 9px; }
+::-webkit-scrollbar-track { background: var(--bg-main); }
 ::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.4);
+  background: rgba(14, 165, 233, 0.35);
   border-radius: 999px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-blue);
+  background: rgba(2, 132, 199, 0.65);
 }

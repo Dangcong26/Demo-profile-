@@ -1,38 +1,38 @@
 <!doctype html>
-<html lang="vi" class="dark">
+<html lang="vi" class="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#070B14" />
+    <meta name="theme-color" content="#F8FBFF" />
     <meta
       name="description"
-      content="CongHai — Portfolio cá nhân của Đặng Danh Công, sinh viên Khoa học máy tính tại Đại học Công nghệ - ĐHQGHN (VNU-UET), theo đuổi Software Development, AI và Machine Learning."
+      content="CongHai — Personal Portfolio của Đặng Danh Công, sinh viên Khoa học máy tính tại Đại học Công nghệ - ĐHQGHN (VNU-UET), theo đuổi Software Engineering, AI và Machine Learning."
     />
-    <title>CongHai — Đặng Danh Công | Portfolio</title>
+    <title>CongHai — Đặng Danh Công | Software &amp; AI Portfolio</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Apply saved theme before first paint to prevent flash -->
+    <!-- Default to White & Sky Blue (light) theme before first paint -->
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('conghai-theme');
-          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          var saved = localStorage.getItem('conghai-theme-v2');
+          var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
           document.documentElement.classList.remove('dark', 'light');
           document.documentElement.classList.add(theme);
           document.documentElement.style.colorScheme = theme;
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#070B14' : '#F8FAFC');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#08111F' : '#F8FBFF');
         } catch (e) {}
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-C3IrOsO8.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CQG76tFP.css">
+    <script type="module" crossorigin src="/assets/index-Dvbh46qB.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-D1Seoa1c.css">
   </head>
   <body>
     <div id="root"></div>

@@ -31,7 +31,7 @@ export function App() {
         />
 
         <main>
-          <Hero theme={theme} />
+          <Hero />
           <About />
           <Education />
           <Skills />

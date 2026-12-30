@@ -141,7 +141,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="surface-card rounded-[20px] p-6 sm:p-8"
+      className="bento-card rounded-3xl p-6 sm:p-8"
       aria-label="Biểu mẫu liên hệ"
     >
       <div className="mb-6">
@@ -308,7 +308,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status.type === 'submitting'}
-        className="mt-6 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[var(--accent-primary-hover)] disabled:cursor-not-allowed disabled:opacity-60"
+        className="btn-gradient mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status.type === 'submitting' ? (
           <>

@@ -20,10 +20,10 @@ interface TimelineProps {
 export function Timeline({ items }: TimelineProps) {
   return (
     <div className="relative pl-7 sm:pl-10">
-      {/* Vertical hairline connector */}
+      {/* Vertical Sky Blue rail */}
       <div
         aria-hidden="true"
-        className="absolute bottom-2 left-[11px] top-2 w-[2px] rounded-full bg-gradient-to-b from-[var(--accent-primary)] via-[var(--accent-cyan)] to-[var(--accent-indigo)] opacity-55 sm:left-[15px]"
+        className="absolute bottom-2 left-[11px] top-2 w-[2px] rounded-full bg-gradient-to-b from-[#0369A1] via-[#0EA5E9] to-[#7DD3FC] opacity-70 sm:left-[15px]"
       />
 
       <div className="space-y-6">
@@ -36,15 +36,15 @@ export function Timeline({ items }: TimelineProps) {
             transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
             className="relative"
           >
-            {/* Node dot */}
+            {/* Glowing Sky node */}
             <span
               aria-hidden="true"
-              className="absolute -left-[24px] top-6 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--bg-canvas)] ring-2 ring-[var(--accent-cyan)] sm:-left-[32px]"
+              className="absolute -left-[24px] top-7 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--bg-main)] ring-2 ring-[#0284C7] sm:-left-[32px]"
             >
-              <span className="h-2 w-2 rounded-full bg-[var(--accent-cyan)]" />
+              <span className="h-2 w-2 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#0EA5E9]" />
             </span>
 
-            <article className="surface-card surface-card-interactive rounded-[20px] p-6 sm:p-7">
+            <article className="bento-card bento-card-hover rounded-3xl p-6 sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="chip-accent inline-flex items-center gap-2 rounded-full px-3 py-1">
                   {item.icon && <span aria-hidden="true">{item.icon}</span>}
@@ -52,17 +52,17 @@ export function Timeline({ items }: TimelineProps) {
                     {item.badge}
                   </span>
                 </div>
-                <span className="font-mono-code text-xs font-medium text-[var(--text-muted)]">
+                <span className="font-mono-code text-xs font-medium text-[var(--text-secondary)]">
                   {item.period}
                 </span>
               </div>
 
-              <h3 className="font-display mt-4 text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
+              <h3 className="font-display mt-4 text-xl font-extrabold text-[var(--text-main)] sm:text-2xl">
                 {item.title}
               </h3>
 
               {item.subtitle && (
-                <p className="mt-1 text-sm font-medium text-[var(--accent-cyan)]">
+                <p className="mt-1 text-sm font-semibold text-[var(--indigo-text)]">
                   {item.subtitle}
                 </p>
               )}
@@ -72,7 +72,7 @@ export function Timeline({ items }: TimelineProps) {
               </p>
 
               {item.bullets && item.bullets.length > 0 && (
-                <ul className="mt-4 space-y-2 border-t border-[var(--border-subtle)] pt-4">
+                <ul className="mt-4 space-y-2 border-t border-[var(--border)] pt-4">
                   {item.bullets.map((bullet) => (
                     <li
                       key={bullet}
@@ -80,7 +80,7 @@ export function Timeline({ items }: TimelineProps) {
                     >
                       <span
                         aria-hidden="true"
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-cyan)]"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0284C7] dark:bg-[#38BDF8]"
                       />
                       <span>{bullet}</span>
                     </li>
@@ -93,7 +93,7 @@ export function Timeline({ items }: TimelineProps) {
                   {item.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="font-mono-code chip-neutral rounded-lg px-3 py-1 text-xs font-medium"
+                      className="font-mono-code rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] px-3 py-1 text-xs font-medium text-[var(--text-main)]"
                     >
                       {tag}
                     </span>

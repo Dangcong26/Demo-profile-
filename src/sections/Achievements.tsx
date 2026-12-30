@@ -43,7 +43,7 @@ export function Achievements() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: idx * 0.05 }}
-                className="surface-card surface-card-interactive flex flex-col rounded-[20px] p-6"
+                className="bento-card bento-card-hover flex flex-col rounded-3xl p-6"
               >
                 <span className="font-mono-code text-xs font-semibold text-[var(--accent-cyan)]">
                   {item.category}
@@ -77,7 +77,7 @@ export function Achievements() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45 }}
-            className="surface-card rounded-3xl border border-dashed border-[var(--border-control)]/55 p-8 text-center sm:p-10"
+            className="bento-card rounded-3xl border border-dashed border-[var(--border-control)] p-8 text-center sm:p-10"
           >
             <div className="chip-accent mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl">
               <Award className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />

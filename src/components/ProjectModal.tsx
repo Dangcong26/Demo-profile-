@@ -107,7 +107,7 @@ export function ProjectModal({ project, returnFocusRef, onClose }: ProjectModalP
               type="button"
               onClick={onClose}
               aria-label="Đóng chi tiết dự án"
-              className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#070b14]/85 text-white backdrop-blur-md transition-colors hover:bg-[var(--accent-primary)]"
+              className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#0C1D33]/85 text-white backdrop-blur-md transition-colors hover:bg-[#0284C7]"
             >
               <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </button>
@@ -147,7 +147,7 @@ export function ProjectModal({ project, returnFocusRef, onClose }: ProjectModalP
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-primary-hover)]"
+                      className="btn-gradient inline-flex min-h-[42px] items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold"
                     >
                       <Github className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                       <span>GitHub Repository</span>
