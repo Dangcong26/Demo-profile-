@@ -32,11 +32,11 @@ export function Projects() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 bottom-20 h-96 w-96 rounded-full bg-[#38BDF8]/18 blur-[120px]"
+        className="pointer-events-none absolute -left-24 bottom-20 h-72 w-72 rounded-full bg-[#38BDF8]/16 blur-[64px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-28 top-24 h-80 w-80 rounded-full bg-[#0EA5E9]/14 blur-[110px]"
+        className="pointer-events-none absolute -right-24 top-24 h-64 w-64 rounded-full bg-[#0EA5E9]/14 blur-[60px]"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8">

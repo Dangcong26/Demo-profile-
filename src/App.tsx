@@ -1,6 +1,7 @@
 import { MotionConfig } from 'framer-motion';
 import { Navbar, navItems } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { AuroraBackground } from './components/AuroraBackground';
 import { Hero } from './sections/Hero';
 import { About } from './sections/About';
 import { Education } from './sections/Education';
@@ -23,7 +24,9 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <div className="relative min-h-screen overflow-x-clip text-[var(--text-main)]">
+        <AuroraBackground theme={theme} />
+
         <Navbar
           activeSection={activeSection}
           theme={theme}

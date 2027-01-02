@@ -1,0 +1,16 @@
+
+FullName   Attributes Mode  
+--------   ---------- ----  
+D:\Profile  Directory d-----
+
+
+
+
+Owner          : BUILTIN\Administrators
+AccessToString : BUILTIN\Users Allow  ReadAndExecute, Synchronize
+                 NT AUTHORITY\Authenticated Users Allow  ReadAndExecute, Synchronize
+                 BUILTIN\Administrators Allow  FullControl
+                 NT AUTHORITY\SYSTEM Allow  FullControl
+
+
+

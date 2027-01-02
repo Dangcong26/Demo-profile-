@@ -7,7 +7,7 @@ export function Skills() {
     <section id="skills" className="relative py-24 sm:py-28">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[-10%] top-20 h-96 w-96 rounded-full bg-[#38BDF8]/16 blur-[120px]"
+        className="pointer-events-none absolute right-[-8%] top-20 h-72 w-72 rounded-full bg-[#38BDF8]/16 blur-[64px]"
       />
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8">
         <SectionTitle

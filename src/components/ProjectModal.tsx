@@ -102,13 +102,13 @@ export function ProjectModal({ project, returnFocusRef, onClose }: ProjectModalP
             className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-modal)]"
           >
             {/* Close Button */}
-            <button
-              ref={closeBtnRef}
-              type="button"
-              onClick={onClose}
-              aria-label="Đóng chi tiết dự án"
-              className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#0C1D33]/85 text-white backdrop-blur-md transition-colors hover:bg-[#0284C7]"
-            >
+              <button
+                ref={closeBtnRef}
+                type="button"
+                onClick={onClose}
+                aria-label="Đóng chi tiết dự án"
+                className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#0C1D33]/85 text-white backdrop-blur-md transition-colors hover:bg-[#0284C7]"
+              >
               <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </button>
 

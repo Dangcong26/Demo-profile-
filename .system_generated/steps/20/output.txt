@@ -1,0 +1,18 @@
+Command exited with code 1.
+
+Command output:
+
+Name       Length
+----       ------
+index.html  27159
+script.js   11535
+styles.css  29301
+Get-Command : Access is denied
+At line:1 char:360
++ ... e, Length; if (Get-Command node -ErrorAction SilentlyContinue) { node ...
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Get-Command], UnauthorizedAccessException
+    + FullyQualifiedErrorId : System.UnauthorizedAccessException,Microsoft.PowerShell.Commands.GetCommandCommand
+ 
+
+

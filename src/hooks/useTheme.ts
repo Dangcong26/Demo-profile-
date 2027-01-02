@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 
 export type Theme = 'light' | 'dark';
 
-// Bumped key so returning visitors immediately get the new White & Sky Blue default
-const STORAGE_KEY = 'conghai-theme-v2';
+// Bumped to v4 to restore White & Sky Blue default while keeping all new animations
+const STORAGE_KEY = 'conghai-theme-v4';
 
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(() => {

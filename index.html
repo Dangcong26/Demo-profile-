@@ -17,11 +17,11 @@
       rel="stylesheet"
     />
 
-    <!-- Default to White & Sky Blue (light) theme before first paint -->
+    <!-- Default to White & Sky Blue theme before first paint -->
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('conghai-theme-v2');
+          var saved = localStorage.getItem('conghai-theme-v4');
           var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
           document.documentElement.classList.remove('dark', 'light');
           document.documentElement.classList.add(theme);

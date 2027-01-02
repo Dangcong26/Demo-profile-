@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import {
-  Compass,
   HeartHandshake,
   Rocket,
   Sparkles,
@@ -8,11 +7,14 @@ import {
 } from 'lucide-react';
 import { personalInfo, calculateAge } from '../data/personal';
 import { interestsList } from '../data/experience';
+import { galleryPhotos } from '../data/gallery';
 import { SectionTitle } from '../components/SectionTitle';
-import aboutIllustration from '../assets/about-illustration.jpg';
+import { PhotoShowcaseCard } from '../components/PhotoShowcaseCard';
+import { SpotlightCard } from '../components/SpotlightCard';
 
 export function About() {
   const age = calculateAge(personalInfo.birthISO);
+  const aboutPhoto = galleryPhotos[1]; // Photo 02: blackboard & bouquet portrait
 
   return (
     <section
@@ -21,7 +23,7 @@ export function About() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-24 h-80 w-80 rounded-full bg-[#38BDF8]/18 blur-[110px]"
+        className="pointer-events-none absolute -left-24 top-24 h-64 w-64 rounded-full bg-[#38BDF8]/18 blur-[60px]"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8">
@@ -35,16 +37,12 @@ export function About() {
         {/* Premium Asymmetric 12-Col Bento Grid */}
         <div className="grid gap-5 lg:grid-cols-12">
           {/* Tile 1: Main Story & Direction (7 cols) */}
-          <motion.article
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="bento-card bento-card-hover flex flex-col justify-between overflow-hidden rounded-3xl p-7 sm:p-9 lg:col-span-7"
+          <SpotlightCard
+            className="flex flex-col justify-between rounded-3xl p-7 sm:p-9 lg:col-span-7"
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-gradient-to-br from-[#38BDF8]/22 via-[#BAE6FD]/20 to-transparent blur-3xl"
+              className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-gradient-to-br from-[#38BDF8]/22 via-[#BAE6FD]/20 to-transparent blur-[48px]"
             />
             <div className="relative z-10">
               <div className="mb-6 flex items-center gap-3.5">
@@ -73,146 +71,117 @@ export function About() {
                   <p key={p}>{p}</p>
                 ))}
               </div>
-            </div>
-          </motion.article>
 
-          {/* Tile 2: Visual Card + Spec Sheet (5 cols) */}
-          <motion.article
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-            className="bento-card flex flex-col overflow-hidden rounded-3xl lg:col-span-5"
-          >
-            <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#090D1B]">
-              <img
-                src={aboutIllustration}
-                alt="Minh họa công nghệ Khoa học máy tính và Trí tuệ nhân tạo"
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#0C1F38]/85 via-[#0C1F38]/20 to-transparent"
-              />
-              <span className="font-mono-code absolute bottom-3 left-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#0C1F38]/75 px-3 py-1 text-[11px] font-medium text-sky-200 backdrop-blur-md">
-                <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-                {personalInfo.universityShort} · Hanoi
-              </span>
+              {/* Compact Spec Row integrated inside story card */}
+              <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-[var(--border)] pt-6 sm:grid-cols-4">
+                <div>
+                  <dt className="font-mono-code text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
+                    Name
+                  </dt>
+                  <dd className="mt-1 text-xs font-bold text-[var(--text-main)] sm:text-sm">
+                    {personalInfo.fullName}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-mono-code text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
+                    Age
+                  </dt>
+                  <dd className="mt-1 text-xs font-bold text-[var(--text-main)] sm:text-sm">
+                    {age} ({personalInfo.birthDate})
+                  </dd>
+                </div>
+                <div className="col-span-2">
+                  <dt className="font-mono-code text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
+                    Location
+                  </dt>
+                  <dd className="mt-1 text-xs font-bold text-[var(--text-main)] sm:text-sm">
+                    {personalInfo.address}
+                  </dd>
+                </div>
+              </dl>
             </div>
+          </SpotlightCard>
 
-            <dl className="grid flex-1 grid-cols-2 gap-x-5 gap-y-4 p-6">
-              <div>
-                <dt className="font-mono-code text-[10.5px] uppercase tracking-wider text-[var(--text-secondary)]">
-                  Name
-                </dt>
-                <dd className="mt-1 text-sm font-semibold text-[var(--text-main)]">
-                  {personalInfo.fullName}
-                </dd>
-              </div>
-              <div>
-                <dt className="font-mono-code text-[10.5px] uppercase tracking-wider text-[var(--text-secondary)]">
-                  Age
-                </dt>
-                <dd className="mt-1 text-sm font-semibold text-[var(--text-main)]">
-                  {age} ({personalInfo.birthDate})
-                </dd>
-              </div>
-              <div className="col-span-2">
-                <dt className="font-mono-code text-[10.5px] uppercase tracking-wider text-[var(--text-secondary)]">
-                  University
-                </dt>
-                <dd className="mt-1 text-sm font-semibold text-[var(--text-main)]">
-                  {personalInfo.university}
-                </dd>
-              </div>
-              <div className="col-span-2">
-                <dt className="font-mono-code text-[10.5px] uppercase tracking-wider text-[var(--text-secondary)]">
-                  Location
-                </dt>
-                <dd className="mt-1 text-sm font-semibold text-[var(--text-main)]">
-                  {personalInfo.address}
-                </dd>
-              </div>
-            </dl>
-          </motion.article>
+          {/* Tile 2: Photo 02 Editorial Portrait with Scroll Parallax & Lightbox (5 cols) */}
+          <div className="lg:col-span-5">
+            <PhotoShowcaseCard
+              src={aboutPhoto.src}
+              alt={aboutPhoto.alt}
+              caption={aboutPhoto.caption}
+              tag="Memory · 02"
+              aspectClass="aspect-[3/4] lg:h-full lg:min-h-[380px] lg:aspect-auto"
+              objectPosition="object-top"
+              enableParallax
+              delay={0.08}
+              className="h-full"
+            />
+          </div>
 
           {/* Tile 3: Personality (4 cols) */}
-          <motion.article
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.48, delay: 0.1 }}
-            className="bento-card bento-card-hover overflow-hidden rounded-3xl p-6 sm:p-7 lg:col-span-4"
-          >
-            <div className="mb-4 flex items-center gap-3">
-              <span className="chip-accent flex h-10 w-10 items-center justify-center rounded-xl">
-                <HeartHandshake className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
-              </span>
-              <h3 className="font-display text-lg font-bold text-[var(--text-main)]">
-                My Personality
-              </h3>
+          <SpotlightCard delay={0.1} className="rounded-3xl p-6 sm:p-7 lg:col-span-4">
+            <div className="relative z-10">
+              <div className="mb-4 flex items-center gap-3">
+                <span className="chip-accent flex h-10 w-10 items-center justify-center rounded-xl">
+                  <HeartHandshake className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <h3 className="font-display text-lg font-bold text-[var(--text-main)]">
+                  My Personality
+                </h3>
+              </div>
+              <div className="space-y-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                {personalInfo.about.personality.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
             </div>
-            <div className="space-y-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-              {personalInfo.about.personality.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-          </motion.article>
+          </SpotlightCard>
 
           {/* Tile 4: Career Goals (4 cols) */}
-          <motion.article
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.48, delay: 0.14 }}
-            className="bento-card bento-card-hover overflow-hidden rounded-3xl p-6 sm:p-7 lg:col-span-4"
-          >
-            <div className="mb-4 flex items-center gap-3">
-              <span className="chip-accent flex h-10 w-10 items-center justify-center rounded-xl">
-                <Rocket className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
-              </span>
-              <h3 className="font-display text-lg font-bold text-[var(--text-main)]">
-                My Career Goals
-              </h3>
+          <SpotlightCard delay={0.14} className="rounded-3xl p-6 sm:p-7 lg:col-span-4">
+            <div className="relative z-10">
+              <div className="mb-4 flex items-center gap-3">
+                <span className="chip-accent flex h-10 w-10 items-center justify-center rounded-xl">
+                  <Rocket className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <h3 className="font-display text-lg font-bold text-[var(--text-main)]">
+                  My Career Goals
+                </h3>
+              </div>
+              <div className="space-y-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                {personalInfo.about.careerGoals.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
             </div>
-            <div className="space-y-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-              {personalInfo.about.careerGoals.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-          </motion.article>
+          </SpotlightCard>
 
           {/* Tile 5: Focus Tags Pulse (4 cols) */}
-          <motion.article
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.48, delay: 0.18 }}
-            className="bento-card bento-card-hover overflow-hidden rounded-3xl p-6 sm:p-7 lg:col-span-4"
-          >
-            <div className="mb-4 flex items-center gap-3">
-              <span className="chip-accent flex h-10 w-10 items-center justify-center rounded-xl">
-                <Sparkles className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
-              </span>
-              <h3 className="font-display text-lg font-bold text-[var(--text-main)]">
-                Tech Interests
-              </h3>
-            </div>
-            <p className="mb-4 text-sm text-[var(--text-secondary)]">
-              Các lĩnh vực tôi đang chủ động học hỏi và thử nghiệm:
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {interestsList.map((interest) => (
-                <span
-                  key={interest.id}
-                  className="font-mono-code chip-accent rounded-lg px-2.5 py-1 text-[11.5px] font-medium"
-                >
-                  {interest.title}
+          <SpotlightCard delay={0.18} className="rounded-3xl p-6 sm:p-7 lg:col-span-4">
+            <div className="relative z-10">
+              <div className="mb-4 flex items-center gap-3">
+                <span className="chip-accent flex h-10 w-10 items-center justify-center rounded-xl">
+                  <Sparkles className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
                 </span>
-              ))}
+                <h3 className="font-display text-lg font-bold text-[var(--text-main)]">
+                  Tech Interests
+                </h3>
+              </div>
+              <p className="mb-4 text-sm text-[var(--text-secondary)]">
+                Các lĩnh vực tôi đang chủ động học hỏi và thử nghiệm:
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {interestsList.map((interest) => (
+                  <motion.span
+                    key={interest.id}
+                    whileHover={{ y: -2 }}
+                    className="font-mono-code chip-accent rounded-lg px-2.5 py-1 text-[11.5px] font-medium transition-colors"
+                  >
+                    {interest.title}
+                  </motion.span>
+                ))}
+              </div>
             </div>
-          </motion.article>
+          </SpotlightCard>
         </div>
       </div>
     </section>
